@@ -48,6 +48,10 @@ const INDIA = {
   flag: "🇮🇳",
 } satisfies TeamMember["country"];
 
+const ETHIOPIA = {
+  name: "Ethiopia",
+  flag: "🇪🇹",
+} satisfies TeamMember["country"];
 
 const founders: TeamMember[] = [
   {
@@ -212,6 +216,13 @@ const teamMembers: TeamMember[] = [
     instagram: "https://www.instagram.com/rachit_panchal10/?hl=en",
     bio: "Hey! I'm Rachit Panchal, Lead of Sponsorships at Code With Purpose. I'm into AI and computer science, entrepreneurship, and finance, and I'm VP of my school's Hacking & Coding Club, President of the Finance Club, and a founder of Dublin HacX. I joined CWP to help get sponsors on board so we can keep making coding education free for everyone.",
   },
+  {
+  name: "Nahom Taye",
+  role: "Ethiopia Chapter Lead",
+  country: ETHIOPIA,
+  instagram: "https://www.instagram.com/itz_him_nt/",
+  bio: "Hi! I'm Nahom Taye, a high school student from Ethiopia with a passion for computer science, robotics, and technology. I enjoy building practical projects using Python, C++, Arduino, and web technologies. I'm excited to contribute to Code With Purpose and help make technology education accessible to students around the world.",
+},
 ];
 
 export default function AboutPage() {
