@@ -92,9 +92,9 @@ export function HackathonPopup() {
         Free, online on Discord, 3 days. Ages 13+, solo or teams of up to 3. Beginners welcome.
       </p>
       <div className="mt-4 flex flex-wrap gap-2">
-        <a href={HACKATHON_HREF} onClick={close} className="home-btn home-btn-fill">
+        <Link href={HACKATHON_HREF} onClick={close} className="home-btn home-btn-fill">
           Learn more
-        </a>
+        </Link>
         <button type="button" onClick={close} className="home-btn home-btn-outline">
           Not now
         </button>
