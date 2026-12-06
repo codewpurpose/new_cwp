@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DecodeLabel, Spot } from "@/components/Fx";
 import { PageHero, PageSection } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
@@ -69,6 +70,8 @@ export default function HackathonPage() {
   return (
     <PageShell>
       <PageHero
+        accent="first hackathon"
+        label="Hackathon"
         title="We're hosting our first hackathon"
         description={DESCRIPTION}
         image={images.codingLaptop}
@@ -88,32 +91,39 @@ export default function HackathonPage() {
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {facts.map((fact, index) => (
             <Reveal key={fact.title} delay={index * 0.05} className="h-full">
-              <div className="home-card home-lift h-full rounded-xl p-6 md:p-8">
-                <h2 className="text-xl">{fact.title}</h2>
+              <Spot className="home-spot h-full">
+                <span className="home-chip">{String(index + 1).padStart(2, "0")}</span>
+                <h2 className="home-serif mt-5 text-[1.5rem] leading-[1.1]">{fact.title}</h2>
                 <p className="mt-3 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{fact.body}</p>
-              </div>
+              </Spot>
             </Reveal>
           ))}
         </div>
       </PageSection>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
-        <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">How it works</h2>
+        <p className="home-label mb-4">
+          <DecodeLabel text="01 / How it works" />
+        </p>
+        <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">How it <em>works</em></h2>
         <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title} className="home-card rounded-xl p-6">
-              <span className="font-[family-name:var(--font-home-mono)] text-sm text-[var(--home-ink-soft)]">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-2 text-lg">{step.title}</h3>
-              <p className="mt-2 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{step.body}</p>
+            <li key={step.title}>
+              <Spot className="home-spot h-full">
+                <span className="home-chip">Step {String(index + 1).padStart(2, "0")}</span>
+                <h3 className="home-serif mt-4 text-[1.35rem] leading-[1.15]">{step.title}</h3>
+                <p className="mt-2 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{step.body}</p>
+              </Spot>
             </li>
           ))}
         </ol>
       </PageSection>
 
       <PageSection id="faq" className="scroll-mt-28 border-t-[0.5px] border-[var(--home-hairline)]">
-        <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">Questions</h2>
+        <p className="home-label mb-4">
+          <DecodeLabel text="02 / Questions" />
+        </p>
+        <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]"><em>Questions</em></h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {faq.map((item) => (
             <div key={item.question} className="home-card rounded-xl p-6">
@@ -124,7 +134,10 @@ export default function HackathonPage() {
         </div>
         <div className="home-card mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl p-6 md:p-8">
           <div className="max-w-2xl">
-            <h2 className="text-xl">Want to help or sponsor?</h2>
+            <p className="home-label mb-4">
+              <DecodeLabel text="Get involved" />
+            </p>
+            <h2 className="home-serif text-[1.6rem] leading-[1.1] md:text-[2rem]">Want to <em>help or sponsor?</em></h2>
             <p className="mt-2 text-[var(--home-ink-soft)]">
               Email the team, or follow us on Instagram for updates.
             </p>

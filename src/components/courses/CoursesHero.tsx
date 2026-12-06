@@ -1,5 +1,5 @@
 import Link from "next/link";
-import BlurText from "@/components/reactbits/BlurText";
+import { HeroTitle } from "@/components/PageHero";
 import CountUp from "@/components/reactbits/CountUp";
 import { TopicCover, type TopicCoverVariant } from "@/components/TopicCover";
 import { ABOUT_HREF } from "@/lib/links";
@@ -31,14 +31,8 @@ export function CoursesHero({
       <div aria-hidden="true" className="cwp-hero-bg absolute inset-0" />
       <div className="relative mx-auto grid w-full max-w-[85rem] items-center gap-12 px-5 pt-12 pb-14 md:px-10 md:pt-20 md:pb-20 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]">
         <div className="min-w-0">
-          <p className="home-mono text-[11px] uppercase tracking-[0.14em] text-[#3e7f5c]">
-            Free · Taught by students
-          </p>
-          <BlurText
-            as="h1"
-            text="Courses built for the curious"
-            className="home-display mt-4 text-[2.25rem] leading-[1.03] tracking-[-0.02em] md:text-[3rem] lg:text-[3.6rem]"
-          />
+          <p className="home-label mb-5">Free · Taught by students</p>
+          <HeroTitle title="Courses built for the curious" accent="the curious" />
           <p className="mt-5 max-w-xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
             Coding courses taught by students and available for free. Take a full course on Udemy
             or work through the interactive lessons here.

@@ -3,6 +3,7 @@ import { InstagramIcon } from "@/components/icons";
 import { MediaGrid } from "@/components/media/MediaCard";
 import { getFeaturedMedia } from "@/lib/media";
 import { INSTAGRAM_HREF, MEDIA_HREF } from "@/lib/links";
+import { DecodeLabel } from "@/components/Fx";
 
 export async function MediaSection() {
   const featured = await getFeaturedMedia();
@@ -12,7 +13,12 @@ export async function MediaSection() {
       <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10">
         <div className="flex flex-col gap-4 border-b-[0.5px] border-[var(--home-hairline)] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">See what we&apos;re making</h2>
+            <p className="home-label">
+              <DecodeLabel text="05 / Media" />
+            </p>
+            <h2 className="home-serif mt-4 text-[2rem] leading-[1.04] md:text-[3rem]">
+              See what <em>we&apos;re making</em>
+            </h2>
             <p className="mt-3 max-w-2xl text-[var(--home-ink-soft)]">
               Short lessons, student stories, and the work happening behind free
               education.

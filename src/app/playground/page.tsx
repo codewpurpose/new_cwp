@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import Link from "next/link";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
-import BlurText from "@/components/reactbits/BlurText";
+import { HeroTitle } from "@/components/PageHero";
 import { PlaygroundIsland } from "@/components/playground/PlaygroundIsland";
 import { PYODIDE_VERSION } from "@/components/playground/protocol";
 import { LEARN_ML_HREF, LEARN_PYTHON_HREF, PROJECTS_HREF } from "@/lib/links";
@@ -53,14 +54,8 @@ export default function PlaygroundPage() {
         <div aria-hidden="true" className="cwp-hero-bg absolute inset-0" />
         <div className="relative mx-auto w-full max-w-[85rem] px-5 md:px-10">
           <Reveal>
-            <p className="font-[family-name:var(--learn-font-mono)] text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-[var(--home-link-green)]">
-              Code playground
-            </p>
-            <BlurText
-              as="h1"
-              text="Run real Python, right here"
-              className="home-display mt-3 text-[2rem] leading-[1.05] tracking-[-0.02em] md:text-[2.75rem] lg:text-[3.25rem]"
-            />
+            <p className="home-label mb-5">Code playground</p>
+            <HeroTitle title="Run real Python, right here" accent="real Python" />
             <p className="mt-4 max-w-2xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
               Pick a starter or write your own, then press Run. Or open the ML builder
               and drag blocks together to train a real model. Free, no sign-up, and your
@@ -87,8 +82,11 @@ export default function PlaygroundPage() {
 
       <section aria-labelledby="how-it-works" className="py-12 md:py-20">
         <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10">
+          <p className="home-label mb-4">
+            <DecodeLabel text="How it works" />
+          </p>
           <h2 id="how-it-works" className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">
-            How it works
+            How it <em>works</em>
           </h2>
           <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-4">
             {HOW_IT_WORKS.map((item) => (

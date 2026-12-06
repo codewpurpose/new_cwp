@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import { FaqSection } from "@/components/FaqSection";
 import { PageHero, PageSection } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -27,6 +28,8 @@ export default function ContactPage() {
   return (
     <PageShell>
       <PageHero
+        accent="the team"
+        label="Contact"
         title="Contact the team"
         description="Questions about courses, volunteering, partnerships, or donations? Email the student team."
       />
@@ -36,8 +39,11 @@ export default function ContactPage() {
           <div
             className="home-card mx-auto max-w-2xl rounded-[20px] p-8 text-center md:p-12"
           >
+            <p className="home-label mb-4">
+              <DecodeLabel text="Email" />
+            </p>
             <h2 className="home-serif text-[1.625rem] md:text-[2rem]">
-              Email us anything
+              Email us <em>anything</em>
             </h2>
             <a
               href={CONTACT_EMAIL_HREF}
@@ -57,7 +63,7 @@ export default function ContactPage() {
       </PageSection>
 
       <div className="pb-12 md:pb-20">
-        <FaqSection />
+        <FaqSection label="Questions" />
       </div>
     </PageShell>
   );

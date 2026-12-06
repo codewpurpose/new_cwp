@@ -1,11 +1,11 @@
+import type { CSSProperties, ReactNode } from "react";
 import { ABOUT_HREF } from "@/lib/links";
 import { COURSES_HREF } from "@/lib/links";
 import { chapterHref, getChapters } from "@/lib/learn-nav";
 import { TRACK_ROUTES } from "@/lib/learn-routes";
 import { KodaGreeting } from "@/components/KodaGreeting";
-import BlurText from "@/components/reactbits/BlurText";
 import CountUp from "@/components/reactbits/CountUp";
-import Magnet from "@/components/reactbits/Magnet";
+import { DecodeLabel, Magnetic, Rotate } from "@/components/Fx";
 import { IMPACT_STATS } from "@/lib/stats";
 
 
@@ -16,6 +16,11 @@ const FIRST_LESSON_HREF = FIRST_PYTHON_CHAPTER
   ? chapterHref("python", FIRST_PYTHON_CHAPTER.slug)
   : TRACK_ROUTES.python.href;
 
+/** Every one of these is a free track under /learn. */
+const TRACK_NAMES = ["Python", "HTML & CSS", "Git & GitHub", "machine learning", "computer vision", "Roblox", "vibecoding"] as const;
+
+const HEADLINE_LINES: readonly ReactNode[] = ["Learn to code", <em key="em">for free</em>];
+
 export function HeroSection() {
   return (
     /* overflow-x-clip: the stats marquee track is wider than the viewport by
@@ -24,19 +29,29 @@ export function HeroSection() {
       <div className="relative">
       <div className="hero-message-grid relative mx-auto w-full max-w-[85rem] px-5 md:px-10">
         <div className="hero-message-copy">
-          <BlurText
-            as="h1"
-            text="Learn to code for free"
-            className="home-display text-center text-[2rem] leading-[1.05] tracking-[-0.02em] md:text-[2.75rem] lg:text-[3.5rem] xl:text-[4rem]"
-          />
-          <p className="mx-auto mt-5 max-w-[44rem] text-center text-base text-[var(--home-ink-soft)] sm:text-lg">
+          <p className="home-label">
+            <DecodeLabel text="Student-run nonprofit" />
+          </p>
+          {/* Each line rises out of its own mask (.home-rise, CSS only). */}
+          <h1 className="home-title mt-5 text-center text-[3.1rem] sm:text-[4.25rem] lg:text-[5.5rem] xl:text-[6.5rem]">
+            {HEADLINE_LINES.map((line, index) => (
+              <span key={index} className="home-rise" style={{ "--line": index } as CSSProperties}>
+                <span>{line}</span>
+              </span>
+            ))}
+          </h1>
+          <p className="mx-auto mt-6 max-w-[44rem] text-center text-base text-[var(--home-ink-soft)] sm:text-lg">
             We&apos;re a student-run nonprofit. Start with Python, try a web
             project, or learn to build with AI at your own pace.
           </p>
+          <p className="hero-rotate mt-4 flex flex-wrap items-center justify-center gap-x-2 text-base font-semibold sm:text-lg">
+            Free lessons in
+            <Rotate words={TRACK_NAMES} className="home-rotate-chip" />
+          </p>
           <div className="hero-message-actions mt-8 flex flex-wrap items-center justify-center gap-2">
-            <Magnet>
+            <Magnetic>
               <a href={COURSES_HREF} className="home-btn home-btn-fill">Explore courses</a>
-            </Magnet>
+            </Magnetic>
             <a href={ABOUT_HREF} className="home-btn home-btn-outline">Our Story</a>
           </div>
           <p className="mt-4 text-center text-sm text-[var(--home-ink-quiet)]">
