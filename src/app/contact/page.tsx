@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { DecodeLabel } from "@/components/Fx";
 import { FaqSection } from "@/components/FaqSection";
-import { PageHero, PageSection } from "@/components/PageHero";
+import { PageSection } from "@/components/PageHero";
+import { MailHero } from "@/components/heroes/DocHeroes";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { CopyEmailButton } from "./CopyEmailButton";
@@ -27,7 +28,8 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <PageShell>
-      <PageHero
+      <MailHero
+        stamp="letter"
         accent="the team"
         label="Contact"
         title="Contact the team"

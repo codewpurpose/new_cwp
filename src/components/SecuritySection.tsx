@@ -12,10 +12,10 @@ export function SecuritySection() {
             </span>
             <div className="relative">
               <p className="home-label">
-              <DecodeLabel text="04 / Congressional recognition · 2026" />
+              <DecodeLabel text="02 / Congressional recognition · 2026" />
             </p>
-              <h2 className="home-title mt-6 max-w-[16ch] text-[2.4rem] sm:text-[3.25rem] md:text-[4.5rem]">
-                Tremendous leadership and <em>service</em> to your community.
+              <h2 className="home-serif mt-6 max-w-[20ch] text-[2.1rem] leading-[1.08] sm:text-[2.75rem] md:text-[3.75rem]">
+                <span aria-hidden="true">“</span>Tremendous leadership and <em>service</em> to your community.<span aria-hidden="true">”</span>
               </h2>
               <p className="mt-6 max-w-[36rem] text-[15px] text-[var(--home-ink-soft)] md:text-base">
                 Representative Mark DeSaulnier of the U.S. House of

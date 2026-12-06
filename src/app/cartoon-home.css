@@ -20,7 +20,12 @@
   font-weight: 420;
   letter-spacing: -.022em;
 }
-.cartoon-home header { background: var(--home-page); }
+/* The top bar is see-through: the page shows behind it, softened by a light blur. */
+.cartoon-home header {
+  background: transparent;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
 .cartoon-home .home-btn { border-radius: 999px; box-shadow: none; }
 .cartoon-home .home-btn-fill {
   background: var(--home-moss);
@@ -277,7 +282,6 @@
   border-color: transparent;
   box-shadow: none;
 }
-.home-root:has(.cartoon-home) .koala-mascot { display: none; }
 .cartoon-home .home-lift { transition: color 180ms ease, transform 180ms ease; }
 .cartoon-home .home-lift:hover { transform: translateY(-2px); }
 @media (prefers-reduced-motion: reduce) {

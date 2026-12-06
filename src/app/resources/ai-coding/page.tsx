@@ -3,7 +3,8 @@ import { DecodeLabel } from "@/components/Fx";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Code2, Globe, MessageCircle, X } from "lucide-react";
-import { PageHero, PageSection } from "@/components/PageHero";
+import { PageSection } from "@/components/PageHero";
+import { DocsHero } from "@/components/heroes/DocHeroes";
 import { PageShell } from "@/components/PageShell";
 import { PromptBuilder } from "@/components/resources/PromptBuilder";
 import {
@@ -70,12 +71,23 @@ function ExternalLink({ href, children, className = "" }: { href: string; childr
   );
 }
 
+/** The sections listed in the hero's "on this page" panel, named as their headings are. */
+const CONTENTS = [
+  { href: "#start", label: "Start here" },
+  { href: "#prompt-builder", label: "Prompt builder" },
+  { href: "#tools", label: "Tools" },
+  { href: "#safety", label: "Stay safe" },
+  { href: "#glossary", label: "Glossary" },
+] as const;
+
 export default function AiCodingResourcesPage() {
   return (
     <PageShell>
-      <PageHero
+      <DocsHero
+        renders={["enter", "network"]}
+        crumbs={["resources", "ai-coding"]}
+        contents={CONTENTS}
         accent="with AI"
-        label="AI resources"
         title="Learn to code with AI, the right way"
         description="AI can explain errors, give hints and review your work. Used well, it helps you learn faster. This page shows you how."
       >
@@ -85,7 +97,7 @@ export default function AiCodingResourcesPage() {
         <a href="#prompt-builder" className="home-btn home-btn-outline">
           Build a prompt
         </a>
-      </PageHero>
+      </DocsHero>
 
       {/* Start here */}
       <PageSection id="start" className="scroll-mt-24">

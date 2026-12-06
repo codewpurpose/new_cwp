@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { HeroTitle } from "@/components/PageHero";
+import { HeroPill } from "@/components/heroes/HeroBits";
+import { InlineHero } from "@/components/heroes/MotionHeroes";
 import { PageShell } from "@/components/PageShell";
 import { ProjectFilter, type ProjectCardItem } from "@/components/projects/ProjectFilter";
 import { COURSES_HREF, PLAYGROUND_HREF, PROJECTS_HREF } from "@/lib/links";
@@ -45,37 +46,31 @@ export default function ProjectsPage() {
 
   return (
     <PageShell>
-      <section className="relative overflow-hidden border-b-[0.5px] border-[var(--home-hairline)] bg-[var(--home-page)] pt-10 pb-12 md:pt-14 md:pb-16">
-        <div aria-hidden="true" className="cwp-hero-bg absolute inset-0" />
-        <div className="relative mx-auto w-full max-w-[85rem] px-5 md:px-10">
-          <p className="home-label mb-5">Projects</p>
-          <HeroTitle
-            title="Build something real, one small step at a time"
-            accent="something real"
-            className="home-title max-w-5xl text-[clamp(2rem,9vw,2.6rem)] sm:text-[3.4rem] lg:text-[4.25rem] xl:text-[4.75rem]"
-          />
-          <p className="mt-4 max-w-2xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
-            Guided projects for when you&apos;ve learned a little and want to make something with it.
-            Everything runs free in your browser, with nothing to install.
-          </p>
+      <InlineHero
+        label="Projects"
+        title="Build something real, one small step at a time"
+        headline={
+          <>
+            Build <HeroPill name="braces" /> <em>something real</em>, one small step <HeroPill name="desk" /> at a time
+          </>
+        }
+        description="Guided projects for when you've learned a little and want to make something with it. Everything runs free in your browser, with nothing to install."
+      />
 
-          <ol className="mt-10 grid max-w-5xl gap-x-8 gap-y-6 md:grid-cols-3">
-            {HOW_IT_GOES.map((item, index) => (
-              <li key={item.title} className="flex gap-3">
-                <span
-                  aria-hidden="true"
-                  className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[var(--home-pistachio)] font-[family-name:var(--learn-font-mono)] text-[0.8125rem] font-medium text-[var(--home-moss)]"
-                >
-                  {index + 1}
-                </span>
-                <div>
-                  <h2 className="text-[1rem] font-semibold text-[var(--home-ink)]">{item.title}</h2>
-                  <p className="mt-1 text-[0.9375rem] leading-[1.55] text-[var(--home-ink-soft)]">{item.body}</p>
-                </div>
-              </li>
-            ))}
-          </ol>
-        </div>
+      <section aria-label="How a project goes">
+        <ol className="mx-auto grid w-full max-w-[85rem] gap-x-8 gap-y-6 px-5 md:grid-cols-3 md:px-10">
+          {HOW_IT_GOES.map((item, index) => (
+            <li key={item.title} className="home-rule flex gap-4 pt-5">
+              <span aria-hidden="true" className="home-title text-[2.5rem] leading-none text-[var(--home-forest)]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h2 className="home-serif text-[1.25rem] leading-tight text-[var(--home-ink)]">{item.title}</h2>
+                <p className="mt-1.5 text-[0.9375rem] leading-[1.55] text-[var(--home-ink-soft)]">{item.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section aria-labelledby="all-projects" className="py-12 md:py-16">

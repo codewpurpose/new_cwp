@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { DecodeLabel } from "@/components/Fx";
 import Link from "next/link";
-import { PageHero, PageSection, PhotoGrid } from "@/components/PageHero";
+import { PageSection, PhotoGrid } from "@/components/PageHero";
+import { ReadmeHero } from "@/components/heroes/DocHeroes";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { TeamCard, type TeamMember } from "@/components/TeamCard";
@@ -229,9 +230,9 @@ const teamMembers: TeamMember[] = [
 export default function AboutPage() {
   return (
     <PageShell>
-      <PageHero
+      <ReadmeHero
+        render="workshop"
         accent="everyone"
-        label="About us"
         title="Free coding education for everyone"
         description="We are students who teach coding for free. We write lessons and run workshops for people learning to program for the first time."
         image={images.volunteerHelp}
@@ -243,7 +244,7 @@ export default function AboutPage() {
         <Link href={JOIN_HREF} className="home-btn home-btn-outline">
           Join Us
         </Link>
-      </PageHero>
+      </ReadmeHero>
 
       <PageSection id="mission">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">

@@ -104,7 +104,7 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <header className="sticky top-0 z-10">
+      <header className="sticky top-0 z-40">
       {/* Flex below desktop; the three-column grid keeps the primary navigation
           centered without letting it collide with the wordmark or actions. */}
       <div className="mx-auto flex w-full max-w-[85rem] items-center justify-between gap-3 px-4 py-4 sm:px-5 md:px-10 min-[1200px]:grid min-[1200px]:grid-cols-[1fr_auto_1fr] min-[1200px]:gap-4 min-[1200px]:py-8">

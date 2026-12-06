@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { DecodeLabel } from "@/components/Fx";
 import { MediaLibrary } from "@/components/media/MediaLibrary";
-import { PageHero, PageSection } from "@/components/PageHero";
+import { PageSection } from "@/components/PageHero";
+import { ReelHero } from "@/components/heroes/MotionHeroes";
 import { PageShell } from "@/components/PageShell";
 import { getMediaItems } from "@/lib/media";
 
@@ -30,7 +31,8 @@ export default async function MediaPage() {
 
   return (
     <PageShell>
-      <PageHero
+      <ReelHero
+        reel={["camera", "desk", "hello", "workshop", "globe", "heart"]}
         accent="Videos"
         label="Media"
         title="Videos from CodeWithPurpose"
@@ -46,7 +48,7 @@ export default async function MediaPage() {
             ? "The first videos are on the way"
             : `${items.length} ${items.length === 1 ? "video" : "videos"} to explore`}
         </div>
-      </PageHero>
+      </ReelHero>
       <PageSection>
         <div className="mb-8 flex flex-col gap-4 border-b border-[var(--home-hairline)] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>

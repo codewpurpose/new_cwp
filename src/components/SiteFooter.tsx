@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { CwpLogo, DiscordIcon, GitHubIcon, InstagramIcon, XIcon } from "@/components/icons";
-import { Badge, Marquee } from "@/components/FxLoop";
+import { Marquee } from "@/components/FxLoop";
+import { TerminalPrompt } from "@/components/home/CodeBits";
 import { FooterNewsletter } from "@/components/newsletter/FooterNewsletter";
 import {
   ABOUT_HREF,
@@ -63,7 +64,7 @@ const SOCIALS: readonly { href: string; label: string; icon: ReactNode }[] = [
   { href: GITHUB_HREF, label: "CodeWithPurpose on GitHub", icon: <GitHubIcon className="h-[18px] w-[18px]" /> },
 ];
 
-const MARQUEE_ROWS = ["Learn something ✦ Build something ✦ Share something ✦ "];
+const MARQUEE_ROWS = ["learn(); build(); share(); "];
 
 /** Night-green closing block: a marquee, a line about CWP, the newsletter, link columns and socials. */
 export function SiteFooter() {
@@ -71,16 +72,11 @@ export function SiteFooter() {
     <footer id="contact" className="home-dark home-footer scroll-mt-24 overflow-hidden">
       {/* Slides sideways and speeds up with the scroll (React Bits ScrollVelocity). */}
       <div className="border-y border-[var(--home-hairline)] py-5 text-[var(--home-leaf)]">
-        <Marquee rows={MARQUEE_ROWS} className="home-title px-3 text-[clamp(2.2rem,5vw,4rem)]" />
+        <Marquee rows={MARQUEE_ROWS} className="home-title home-code-marquee px-3 text-[clamp(2.2rem,5vw,4rem)]" />
       </div>
       <div className="mx-auto grid w-full max-w-[85rem] gap-12 px-5 py-12 md:px-10 md:py-16 lg:grid-cols-12">
         <div className="relative lg:col-span-5">
-          <Badge
-            text="BUILT BY STUDENTS • FOR STUDENTS • "
-            size={104}
-            color="#b2ddb5"
-            className="absolute -top-3 right-0 hidden sm:block lg:right-6"
-          />
+          <TerminalPrompt command="whoami: students" className="absolute -top-1 right-0 hidden sm:inline-flex lg:right-6" />
           <a href={HOME_HREF} aria-label="CodeWithPurpose home" className="inline-block">
             <CwpLogo className="cwp-logo-lg" />
           </a>

@@ -13,6 +13,8 @@ import { isClerkConfigured } from "@/lib/clerk";
 import { SITE_URL } from "@/lib/links";
 import "./globals.css";
 import "./events-look.css";
+import "./home-3d.css";
+import "./heroes.css";
 import "./intro.css";
 
 const SITE_NAME = "CodeWithPurpose";

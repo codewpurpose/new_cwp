@@ -66,7 +66,6 @@ export default function CoursesPage() {
         courses={items.length}
         chapters={totalChapters}
         enrolments={totalEnrolments}
-        fan={["htmlcss", "python", "ml1"]}
       />
 
       <PageSection id="catalog" className="scroll-mt-24">

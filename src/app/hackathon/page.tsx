@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { DecodeLabel, Spot } from "@/components/Fx";
-import { PageHero, PageSection } from "@/components/PageHero";
+import { DecodeLabel } from "@/components/Fx";
+import { PageSection } from "@/components/PageHero";
+import { TicketHero } from "@/components/heroes/BoldHeroes";
 import { PageShell } from "@/components/PageShell";
-import { Reveal } from "@/components/Reveal";
 import Magnet from "@/components/reactbits/Magnet";
 import { images } from "@/lib/images";
 import { CONTACT_EMAIL_HREF, DISCORD_HREF, INSTAGRAM_HREF } from "@/lib/links";
@@ -69,7 +69,8 @@ const faq = [
 export default function HackathonPage() {
   return (
     <PageShell>
-      <PageHero
+      <TicketHero
+        render="platforms"
         accent="first hackathon"
         label="Hackathon"
         title="We're hosting our first hackathon"
@@ -85,19 +86,21 @@ export default function HackathonPage() {
         <a href="#faq" className="home-btn home-btn-outline">
           Date coming soon
         </a>
-      </PageHero>
+      </TicketHero>
 
       <PageSection>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {facts.map((fact, index) => (
-            <Reveal key={fact.title} delay={index * 0.05} className="h-full">
-              <Spot className="home-spot h-full">
-                <span className="home-chip">{String(index + 1).padStart(2, "0")}</span>
-                <h2 className="home-serif mt-5 text-[1.5rem] leading-[1.1]">{fact.title}</h2>
-                <p className="mt-3 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{fact.body}</p>
-              </Spot>
-            </Reveal>
-          ))}
+        <div className="home-dark rounded-xl px-5 py-10 sm:px-8 md:px-14 md:py-14">
+          <p className="home-label">
+            <DecodeLabel text="At a glance" />
+          </p>
+          <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+            {facts.map((fact) => (
+              <li key={fact.title} className="home-rule py-6">
+                <h2 className="home-serif text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.05]">{fact.title}</h2>
+                <p className="mt-2 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{fact.body}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </PageSection>
 
@@ -106,14 +109,16 @@ export default function HackathonPage() {
           <DecodeLabel text="01 / How it works" />
         </p>
         <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">How it <em>works</em></h2>
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+        <ol className="mt-8 grid gap-x-8 gap-y-6 md:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title}>
-              <Spot className="home-spot h-full">
-                <span className="home-chip">Step {String(index + 1).padStart(2, "0")}</span>
-                <h3 className="home-serif mt-4 text-[1.35rem] leading-[1.15]">{step.title}</h3>
-                <p className="mt-2 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{step.body}</p>
-              </Spot>
+            <li key={step.title} className="home-rule flex gap-4 pt-5">
+              <span aria-hidden="true" className="home-title text-[2.75rem] leading-none text-[var(--home-forest)]">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3 className="home-serif text-[1.35rem] leading-[1.15]">{step.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{step.body}</p>
+              </div>
             </li>
           ))}
         </ol>
