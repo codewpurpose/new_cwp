@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/chapters",
     "/courses",
     "/join",
+    "/hackathon",
     // No "/blog": it 308s to /impact now. Listing a redirect wastes crawl
     // budget and muddies which URL is canonical. The posts below still stand.
     "/impact",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Archivo, Fraunces, Spline_Sans_Mono } from "next/font/google";
 import { DeferredMascot } from "@/components/DeferredMascot";
+import { HackathonPopup } from "@/components/HackathonPopup";
 import { MotionProvider } from "@/components/MotionProvider";
 import { AppAuthProvider } from "@/components/auth/AppAuthProvider";
 import { isClerkConfigured } from "@/lib/clerk";
@@ -113,6 +114,7 @@ export default function RootLayout({
     <>
       <MotionProvider>{children}</MotionProvider>
       <DeferredMascot />
+      <HackathonPopup />
     </>
   );
 

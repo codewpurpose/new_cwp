@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { PageHero, PageSection } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
-import { CHAPTER_APPLICATION_HREF, INDIA_CHAPTER_HREF } from "@/lib/links";
+import { CHAPTER_APPLICATION_HREF, HOME_HREF, INDIA_CHAPTER_HREF } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Chapters",
@@ -11,10 +11,18 @@ export const metadata: Metadata = {
 
 const chapters = [
   {
+    name: "CodeWithPurpose Global",
+    location: "Global",
+    description: "Explore free coding education and initiatives from CodeWithPurpose around the world.",
+    href: HOME_HREF,
+    action: "Visit global website",
+  },
+  {
     name: "CodeWithPurpose India",
     location: "India",
     description: "Discover the students and initiatives bringing CodeWithPurpose to communities across India.",
     href: INDIA_CHAPTER_HREF,
+    action: "Explore chapter",
   },
 ] as const;
 
@@ -38,7 +46,7 @@ export default function ChaptersPage() {
               <p className="home-mono text-sm text-[var(--home-ink-soft)]">{chapter.location}</p>
               <h3 className="mt-3 text-xl">{chapter.name}</h3>
               <p className="mt-3 leading-[1.55] text-[var(--home-ink-soft)]">{chapter.description}</p>
-              <a href={chapter.href} className="home-btn home-btn-outline mt-6">Explore chapter</a>
+              <a href={chapter.href} className="home-btn home-btn-outline mt-6">{chapter.action}</a>
             </article>
           ))}
         </div>
