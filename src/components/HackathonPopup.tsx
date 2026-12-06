@@ -38,15 +38,21 @@ export function HackathonPopup() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const isQuiet = isQuietPath(pathname);
+  const isVisible = isOpen && !isQuiet;
 
   useEffect(() => {
     if (isQuiet || wasDismissed()) return undefined;
     const timer = window.setTimeout(() => setIsOpen(true), SHOW_AFTER_MS);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      // Leaving for a quiet page closes it, so it waits the full delay again when you come back.
+      setIsOpen(false);
+    };
   }, [isQuiet]);
 
   useEffect(() => {
-    if (!isOpen) return undefined;
+    // Only listen while it's on screen: Escape on a quiet page must not dismiss it unseen.
+    if (!isVisible) return undefined;
     const onKey = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setIsOpen(false);
@@ -54,14 +60,14 @@ export function HackathonPopup() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [isOpen]);
+  }, [isVisible]);
 
   function close() {
     setIsOpen(false);
     rememberDismissed();
   }
 
-  if (!isOpen || isQuiet) return null;
+  if (!isVisible) return null;
 
   return (
     <aside

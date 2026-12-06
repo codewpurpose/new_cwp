@@ -44,7 +44,6 @@ const steps = [
   { title: "Join the Discord", body: "That's where we'll announce the date and everything else first." },
   { title: "Find a team (or don't)", body: "Go solo or team up with up to two other people." },
   { title: "Build something", body: "Use the 3 days to make a project in any language." },
-  { title: "Share it", body: "Submit your project and show everyone what you made." },
 ];
 
 const faq = [
@@ -100,7 +99,7 @@ export default function HackathonPage() {
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
         <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">How it works</h2>
-        <ol className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <ol className="mt-8 grid gap-4 md:grid-cols-3">
           {steps.map((step, index) => (
             <li key={step.title} className="home-card rounded-xl p-6">
               <span className="font-[family-name:var(--font-home-mono)] text-sm text-[var(--home-ink-soft)]">
