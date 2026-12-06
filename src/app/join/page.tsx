@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { DecodeLabel, Spot } from "@/components/Fx";
 import Link from "next/link";
-import { PageHero, PageSection } from "@/components/PageHero";
+import { PageSection } from "@/components/PageHero";
+import { StackHero } from "@/components/heroes/BoldHeroes";
 import { PageShell } from "@/components/PageShell";
-import { Reveal } from "@/components/Reveal";
+import { Render } from "@/components/home/Render";
 import BlurText from "@/components/reactbits/BlurText";
-import Magnet from "@/components/reactbits/Magnet";
 import { images } from "@/lib/images";
 import {
   CONTACT_EMAIL,
@@ -61,52 +62,66 @@ const roles = [
 export default function JoinPage() {
   return (
     <PageShell>
-      <PageHero
+      <StackHero
+        render="hello"
+        label="Join us"
         title="Help more students learn to code"
+        lines={["Help more", "students", "learn to code"]}
         description="Teach, mentor, or start a CodeWithPurpose chapter in your community, wherever you live."
-        image={images.danvilleSanRamon}
-        imageAlt="CodeWithPurpose volunteers at a community event"
-      >
-        {/* The form is on this page now, so this scrolls to it rather than
-            opening a tab. An in-page jump keeps the back button meaningful. */}
-        <Magnet>
-          <a href="#apply" className="home-btn home-btn-fill">
-            Register volunteer interest
-          </a>
-        </Magnet>
-        <a href={INDIA_CHAPTERS_HREF} className="home-btn home-btn-outline">
-          Join or start a chapter in India
-        </a>
-      </PageHero>
+        image={images.gallery[1].src}
+        imageAlt={images.gallery[1].alt}
+        ways={[
+          // The form is on this page, so this scrolls to it; an in-page jump keeps the back button meaningful.
+          { href: "#apply", label: "Register volunteer interest" },
+          { href: INDIA_CHAPTERS_HREF, label: "Join or start a chapter in India" },
+        ]}
+      />
 
       <PageSection>
-        <div className="grid gap-4 md:grid-cols-2">
-          {roles.map((role, index) => (
-            <Reveal key={role.title} delay={index * 0.06} className="h-full">
-              <div className="home-card home-lift h-full rounded-xl p-6 md:p-8">
-                <h2 className="text-xl">{role.title}</h2>
-                <p className="mt-3 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">
-                  {role.body}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <div id="chapters" className="home-card mt-6 scroll-mt-28 rounded-xl p-6 md:p-8">
-          <h2 className="text-xl">Start a chapter in your community</h2>
-          <p className="mt-2 max-w-2xl text-[var(--home-ink-soft)]">
-            Bring students together to learn and host coding workshops at your school, college, or community organisation. Tell us where you are and what you would like to organise.
+        <div className="home-dark rounded-xl px-5 py-10 sm:px-8 md:px-14 md:py-14">
+          <p className="home-label">
+            <DecodeLabel text="01 / Ways to help" />
           </p>
-          <div className="mt-5 flex flex-wrap gap-3">
-            <a href={DISCORD_HREF} target="_blank" rel="noreferrer" className="home-btn home-btn-fill">Join our Discord</a>
-            <a href={`${CONTACT_EMAIL_HREF}?subject=Start%20a%20CodeWithPurpose%20chapter`} className="home-btn home-btn-outline">Email the team</a>
-            <a href={INDIA_CHAPTERS_HREF} className="home-btn home-btn-outline">Explore CWP India</a>
-          </div>
+          <ol className="mt-6">
+            {roles.map((role, index) => (
+              <li key={role.title} className="home-rule grid gap-2 py-5 first:border-t-0 md:grid-cols-[3rem_minmax(0,1fr)_minmax(0,1.1fr)] md:items-baseline md:gap-8 md:py-6">
+                <span aria-hidden="true" className="font-[family-name:var(--font-home-mono)] text-xs text-[var(--home-ink-quiet)]">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h2 className="home-serif text-[clamp(1.75rem,3.2vw,2.6rem)] leading-none">{role.title}</h2>
+                <p className="text-[15px] leading-[1.6] text-[var(--home-ink-soft)]">{role.body}</p>
+              </li>
+            ))}
+          </ol>
         </div>
-        <div id="host-workshop" className="home-card mt-6 flex scroll-mt-28 flex-wrap items-center justify-between gap-4 rounded-xl p-6 md:p-8">
-          <div className="max-w-2xl">
-            <h2 className="text-xl">Bring a workshop to your school or community</h2>
-            <p className="mt-2 text-[var(--home-ink-soft)]">
+
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          <Spot className="home-spot home-course flex h-full flex-col">
+            <div id="chapters" className="relative -mx-6 -mt-6 aspect-[16/9] scroll-mt-28 overflow-hidden md:-mx-8 md:-mt-8">
+              <Render name="globe" sizes="(min-width: 768px) 42vw, 92vw" className="home-course-img" />
+            </div>
+            <p className="home-label mt-6">
+              <DecodeLabel text="02 / Chapters" />
+            </p>
+            <h2 className="home-serif mt-3 text-[1.6rem] leading-[1.1] md:text-[2rem]">Start a chapter in <em>your community</em></h2>
+            <p className="mb-6 mt-2 text-[var(--home-ink-soft)]">
+              Bring students together to learn and host coding workshops at your school, college, or community organisation. Tell us where you are and what you would like to organise.
+            </p>
+            <div className="mt-auto flex flex-wrap gap-2">
+              <a href={DISCORD_HREF} target="_blank" rel="noreferrer" className="home-btn home-btn-fill">Join our Discord</a>
+              <a href={`${CONTACT_EMAIL_HREF}?subject=Start%20a%20CodeWithPurpose%20chapter`} className="home-btn home-btn-outline">Email the team</a>
+              <a href={INDIA_CHAPTERS_HREF} className="home-btn home-btn-outline">Explore CWP India</a>
+            </div>
+          </Spot>
+          <Spot className="home-spot home-course flex h-full flex-col">
+            <div id="host-workshop" className="relative -mx-6 -mt-6 aspect-[16/9] scroll-mt-28 overflow-hidden md:-mx-8 md:-mt-8">
+              <Render name="workshop" sizes="(min-width: 768px) 42vw, 92vw" className="home-course-img" />
+            </div>
+            <p className="home-label mt-6">
+              <DecodeLabel text="03 / Workshops" />
+            </p>
+            <h2 className="home-serif mt-3 text-[1.6rem] leading-[1.1] md:text-[2rem]">Bring a workshop to your <em>school or community</em></h2>
+            <p className="mb-6 mt-2 text-[var(--home-ink-soft)]">
               Tell us who you want to reach, where the group meets, and what students
               would like to learn. You can also{" "}
               <Link href={COURSES_HREF} className="underline underline-offset-2">
@@ -114,10 +129,12 @@ export default function JoinPage() {
               </Link>
               .
             </p>
-          </div>
-          <a href={workshopInquiryHref} className="home-btn home-btn-outline">
-            Email about hosting a workshop
-          </a>
+            <div className="mt-auto">
+              <a href={workshopInquiryHref} className="home-btn home-btn-outline">
+                Email about hosting a workshop
+              </a>
+            </div>
+          </Spot>
         </div>
       </PageSection>
 

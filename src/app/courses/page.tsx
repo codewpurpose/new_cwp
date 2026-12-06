@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import { ContributeBand } from "@/components/learn/cards/ContributeBand";
 import { PageSection, PhotoGrid } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -65,7 +66,6 @@ export default function CoursesPage() {
         courses={items.length}
         chapters={totalChapters}
         enrolments={totalEnrolments}
-        fan={["htmlcss", "python", "ml1"]}
       />
 
       <PageSection id="catalog" className="scroll-mt-24">
@@ -73,8 +73,11 @@ export default function CoursesPage() {
       </PageSection>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)] bg-[var(--home-grey-450)]">
+        <p className="home-label mb-4">
+          <DecodeLabel text="Photos" />
+        </p>
         <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
-          See our courses in action
+          See our courses <em>in action</em>
         </h2>
         <p className="mt-3 max-w-2xl text-[var(--home-ink-soft)]">
           Students around the world learning Python, building projects, and

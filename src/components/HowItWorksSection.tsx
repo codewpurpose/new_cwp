@@ -1,6 +1,7 @@
 import BounceCards from "@/components/reactbits/BounceCards";
 import { images } from "@/lib/images";
 import { JOIN_HREF } from "@/lib/links";
+import { DecodeLabel } from "@/components/Fx";
 
 const GALLERY_IMAGES = images.gallery.slice(0, 4);
 
@@ -25,8 +26,11 @@ export function HowItWorksSection() {
               />
             </div>
             <figcaption className="flex flex-col justify-center p-5 sm:p-6 md:p-8">
-              <h2 className="mt-3 text-lg leading-[1.15] md:text-[1.375rem]">
-                Photos from our workshops
+              <p className="home-label">
+              <DecodeLabel text="02 / Workshops" />
+            </p>
+              <h2 className="home-serif mt-4 text-[1.75rem] leading-[1.05] md:text-[2.25rem]">
+                Photos from our <em>workshops</em>
               </h2>
               <p className="mt-3 max-w-[40rem] text-sm leading-[1.5] text-[var(--home-ink-soft)]">
                 Our volunteers teach in classrooms and at community events.

@@ -198,7 +198,7 @@ function ContinueCard({
       data-course-card=""
       className="learn-focusable home-lift group flex h-[7.75rem] items-stretch gap-4 overflow-hidden rounded-[18px] border-[0.5px] border-[var(--grass-6)] bg-[#fffbf5] p-3"
     >
-      <span aria-hidden="true" className="relative w-[6.5rem] shrink-0 overflow-hidden rounded-[12px] [&_svg]:h-full [&_svg]:w-full">
+      <span aria-hidden="true" className="relative w-[6.5rem] shrink-0 overflow-hidden rounded-[12px] [&>*]:h-full [&>*]:w-full">
         {item.cover}
       </span>
       <span className="flex min-w-0 flex-1 flex-col justify-between py-0.5">
@@ -229,7 +229,7 @@ function CourseCard({ item, progress }: { item: CatalogItem; progress: TrackProg
       className="home-card group flex h-full flex-col rounded-[22px] bg-[#fffbf5] transition-shadow hover:shadow-[var(--home-shadow-lg)]"
     >
       <CourseLink href={item.href} title={item.title} tabIndex={-1} aria-hidden="true" className="relative block overflow-hidden">
-        <span className="block transition-transform duration-500 ease-out [&_svg]:block [&_svg]:aspect-[16/9] [&_svg]:w-full group-hover:scale-[1.02]">
+        <span className="block transition-transform duration-500 ease-out [&>*]:aspect-[16/9] [&>*]:w-full group-hover:scale-[1.02]">
           {item.cover}
         </span>
         <span className="absolute left-3 top-3 rounded-full bg-[#e9f6e9]/95 px-2.5 py-1 text-[11px] font-medium text-[#1e3c2c]">

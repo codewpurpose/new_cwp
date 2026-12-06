@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import Link from "next/link";
-import { PageHero, PageSection, PhotoGrid } from "@/components/PageHero";
+import { PageSection, PhotoGrid } from "@/components/PageHero";
+import { ReadmeHero } from "@/components/heroes/DocHeroes";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { TeamCard, type TeamMember } from "@/components/TeamCard";
@@ -228,7 +230,9 @@ const teamMembers: TeamMember[] = [
 export default function AboutPage() {
   return (
     <PageShell>
-      <PageHero
+      <ReadmeHero
+        render="workshop"
+        accent="everyone"
         title="Free coding education for everyone"
         description="We are students who teach coding for free. We write lessons and run workshops for people learning to program for the first time."
         image={images.volunteerHelp}
@@ -240,13 +244,16 @@ export default function AboutPage() {
         <Link href={JOIN_HREF} className="home-btn home-btn-outline">
           Join Us
         </Link>
-      </PageHero>
+      </ReadmeHero>
 
       <PageSection id="mission">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
+            <p className="home-label mb-4">
+              <DecodeLabel text="01 / Recognition" />
+            </p>
             <h2 className="home-serif text-[1.75rem] md:text-[2.5rem]">
-              Recognised by the U.S. House of Representatives
+              Recognised by the <em>U.S. House of Representatives</em>
             </h2>
             <p className="mt-4 text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
               Representative Mark DeSaulnier recognised CodeWithPurpose for
@@ -286,7 +293,10 @@ export default function AboutPage() {
       </PageSection>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
-        <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">Our Team</h2>
+        <p className="home-label mb-4">
+          <DecodeLabel text="02 / Team" />
+        </p>
+        <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">Our <em>Team</em></h2>
         <p className="mt-3 max-w-2xl text-[var(--home-ink-soft)]">
           Made by students, for students. Shreyan, Samanyu, Bruhatt, and
           volunteers around the world building a more inclusive future.
@@ -339,8 +349,11 @@ export default function AboutPage() {
       </PageSection>
 
       <PageSection className="bg-[var(--home-grey-450)]">
+        <p className="home-label mb-4">
+          <DecodeLabel text="03 / Video" />
+        </p>
         <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
-          Watch our story
+          Watch <em>our story</em>
         </h2>
         <ScrollExpandVideo
           src={images.storyVideo}

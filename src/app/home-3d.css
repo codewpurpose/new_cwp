@@ -1,0 +1,343 @@
+/* The 3D render look: drifting render tiles, big figures, the scrolling track
+ * line and render covers. Imported once in the root layout, next to events-look.css. */
+
+/* Render tiles fade and settle in, one after another. CSS only, so they show
+ * without JavaScript; the scroll drift is added on top by FloatTile. */
+.home-tile {
+  box-shadow: 0 18px 40px -22px rgb(30 60 44 / 0.55);
+  animation: home-tile-in 1.2s var(--home-ease-out) both;
+  animation-delay: calc(var(--tile, 0) * 110ms + 450ms);
+}
+@keyframes home-tile-in {
+  from { opacity: 0; transform: translateY(1.5rem) scale(0.94); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Quieter chips for the hero's at-a-glance facts. */
+.home-chip-soft {
+  background: transparent;
+  border-color: var(--home-hairline-strong);
+  color: var(--home-ink-soft);
+}
+
+/* A short line that slides down: "keep scrolling". */
+.home-cue {
+  position: relative;
+  width: 1px;
+  height: 3.5rem;
+  overflow: hidden;
+  background: var(--home-hairline-strong);
+}
+.home-cue::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--home-forest);
+  animation: home-cue 2.2s var(--home-ease-out) infinite;
+}
+@keyframes home-cue {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(100%); }
+}
+
+/* Three small dots over a statement, as on the events site. */
+.home-dots {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: var(--home-forest);
+  box-shadow: 0.85rem 0 0 var(--home-leaf), -0.85rem 0 0 var(--home-leaf);
+}
+
+/* A text link with an underline that redraws on hover. */
+.home-underline-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 600;
+  color: var(--home-forest);
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1.5px no-repeat;
+  padding-bottom: 0.15rem;
+  transition: background-size 0.35s var(--home-ease-out);
+}
+.home-underline-link:hover { background-size: 0 1.5px; background-position: 100% 100%; }
+
+/* Big figures with a dashed rule between them. */
+.home-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-inline: 0.75rem;
+}
+@media (min-width: 768px) {
+  .home-stat + .home-stat { border-left: 1px dashed var(--home-hairline-strong); }
+}
+.home-stat dd em,
+.home-stat dd { color: var(--home-forest); }
+
+/* The scrolling track names: the second row in forest italics. */
+.home-tracks .home-title { line-height: 1.02; }
+
+/* Course cards: the render zooms a little on hover. */
+.home-course-img { transition: transform 0.8s var(--home-ease-out); }
+.home-course:hover .home-course-img { transform: scale(1.04); }
+
+@media (prefers-reduced-motion: reduce) {
+  .home-tile,
+  .home-cue::after { animation: none; }
+  .home-underline-link,
+  .home-course-img { transition: none; }
+  .home-course:hover .home-course-img { transform: none; }
+}
+
+/* --- the main site's own twist: it reads like code ------------------------ */
+
+/* Section labels are code comments: "// 01 / courses". */
+.home-label { text-transform: lowercase; letter-spacing: 0.02em; }
+.home-label::before,
+.home-dark .home-label::before {
+  content: "//";
+  width: auto;
+  height: auto;
+  background: none;
+  font-weight: 600;
+  color: var(--home-forest);
+}
+.home-dark .home-label::before { color: var(--home-leaf); }
+
+/* Big titles end in a blinking text cursor. */
+.home-caret > .home-rise:last-child > span::after {
+  content: "";
+  display: inline-block;
+  width: 0.07em;
+  height: 0.78em;
+  margin-left: 0.08em;
+  vertical-align: -0.02em;
+  background: var(--home-forest);
+  animation: home-blink 1.1s steps(1) infinite;
+}
+@keyframes home-blink { 50% { opacity: 0; } }
+
+/* The scroll cue is a comment too. */
+.home-cue {
+  width: auto;
+  height: auto;
+  overflow: visible;
+  background: none;
+  font-family: var(--font-home-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: var(--home-ink-quiet);
+}
+.home-cue::before { content: "// scroll \2193"; }
+.home-cue::after { display: none; }
+
+/* Figure labels read like comments under the numbers. */
+.home-stat dt {
+  font-family: var(--font-home-mono), ui-monospace, monospace;
+  font-size: 0.75rem;
+  text-transform: lowercase;
+}
+.home-stat dt::before { content: "// "; color: var(--home-forest); }
+
+/* Editor line numbers in a hero's left margin. */
+.home-gutter {
+  font-family: var(--font-home-mono), ui-monospace, monospace;
+  font-size: 0.68rem;
+  line-height: 1;
+  color: rgb(21 18 12 / 0.22);
+  pointer-events: none;
+  user-select: none;
+}
+
+/* A tiny terminal window. */
+.home-terminal {
+  display: inline-flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 0.6rem;
+  background: var(--home-night);
+  box-shadow: 0 14px 30px -16px rgb(30 60 44 / 0.6);
+  font-family: var(--font-home-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: #fcf4e8;
+  pointer-events: none;
+}
+.home-terminal-bar {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.45rem 0.6rem;
+  background: rgb(252 244 232 / 0.08);
+}
+.home-terminal-bar i {
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 9999px;
+  background: rgb(252 244 232 / 0.3);
+}
+.home-terminal-bar i:first-child { background: var(--home-leaf); }
+.home-terminal-line { padding: 0.6rem 0.8rem 0.7rem; white-space: nowrap; }
+.home-terminal-line b { font-weight: 600; color: var(--home-leaf); }
+.home-terminal-caret {
+  display: inline-block;
+  width: 0.5em;
+  height: 1em;
+  margin-left: 0.15em;
+  vertical-align: -0.15em;
+  background: var(--home-leaf);
+  animation: home-blink 1.1s steps(1) infinite;
+}
+
+/* Scrolling lines set as code instead of display caps. */
+.home-code-marquee {
+  font-family: var(--font-home-mono), ui-monospace, monospace;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-caret > .home-rise:last-child > span::after,
+  .home-terminal-caret { animation: none; }
+}
+
+/* On a night band the terminal is a lighter pane, so it still reads as a window. */
+.home-dark .home-terminal {
+  background: rgb(252 244 232 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--home-hairline-strong);
+}
+
+/* --- the 0/1 field on the home page ------------------------------------ */
+.home-binary {
+  background: var(--home-leaf-wash);
+  border-block: 1px solid var(--home-hairline-strong);
+}
+.home-binary-canvas {
+  font-family: var(--font-home-mono), ui-monospace, monospace;
+}
+.home-binary-panel {
+  border-radius: 0.875rem;
+  border: 1px solid var(--home-hairline-strong);
+  background: var(--home-white);
+  box-shadow: 0 18px 40px -24px rgb(30 60 44 / 0.45);
+}
+
+/* Looping clips over the stills: never shown to people who ask for less motion. */
+@media (prefers-reduced-motion: reduce) {
+  .render-loop { display: none; }
+}
+
+/* --- the editable Python program in the home hero ------------------------ */
+.home-pydemo {
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--home-night);
+  color: rgb(252 244 232 / 0.92);
+  box-shadow: 0 30px 60px -30px rgb(30 60 44 / 0.7);
+  font-family: var(--font-home-mono), ui-monospace, monospace;
+}
+.home-pydemo-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.6rem 0.6rem 1rem;
+  background: rgb(252 244 232 / 0.06);
+  font-size: 0.78rem;
+  color: rgb(252 244 232 / 0.6);
+}
+.home-pydemo-dots { display: inline-flex; gap: 0.3rem; }
+.home-pydemo-dots i { width: 0.55rem; height: 0.55rem; border-radius: 9999px; background: rgb(252 244 232 / 0.25); }
+.home-pydemo-dots i:first-child { background: var(--home-leaf); }
+.home-pydemo-run {
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  border-radius: 9999px;
+  background: var(--home-leaf);
+  padding: 0 1rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--home-night);
+  transition: transform 0.2s var(--home-ease-out), opacity 0.2s;
+}
+.home-pydemo-run:hover { transform: scale(1.04); }
+.home-pydemo-run:disabled { opacity: 0.7; cursor: progress; transform: none; }
+.home-pydemo-code { padding: 0.9rem 0 0.6rem; font-size: clamp(0.82rem, 3.4vw, 0.98rem); }
+.home-pydemo-line {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  min-height: 2rem;
+  padding: 0 1rem;
+  white-space: pre;
+}
+.home-pydemo-line > span { width: 1ch; flex: none; color: rgb(252 244 232 / 0.3); user-select: none; }
+.home-pydemo-line code { min-width: 0; overflow-x: auto; color: rgb(252 244 232 / 0.85); }
+.home-pydemo-line.is-editable {
+  margin: 0 0.4rem 0.3rem;
+  padding: 0 0.6rem;
+  border-radius: 8px;
+  background: rgb(178 221 181 / 0.12);
+  box-shadow: inset 0 0 0 1px rgb(178 221 181 / 0.45);
+}
+.home-pydemo-line.is-editable:focus-within { box-shadow: inset 0 0 0 2px var(--home-leaf); }
+.home-pydemo-input {
+  min-width: 0;
+  flex: 1;
+  min-height: 2.6rem;
+  background: transparent;
+  color: var(--home-leaf);
+  font: inherit;
+  /* 16px stops iOS zooming into the field on focus. */
+  font-size: max(16px, 1em);
+  outline: none;
+  caret-color: var(--home-leaf);
+}
+.home-pydemo-hint {
+  flex: none;
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--home-leaf);
+  animation: home-pydemo-nudge 1.6s ease-in-out infinite;
+}
+.home-pydemo-line.is-editable:focus-within .home-pydemo-hint { display: none; }
+@keyframes home-pydemo-nudge { 50% { transform: translateX(-4px); } }
+.home-pydemo-out {
+  min-height: 6.5rem;
+  margin: 0 0.4rem;
+  border-top: 1px dashed rgb(252 244 232 / 0.16);
+  padding: 0.8rem 0.6rem 0.9rem;
+  font-size: clamp(0.85rem, 3.4vw, 1rem);
+}
+.home-pydemo-out-label { margin-bottom: 0.4rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; color: rgb(252 244 232 / 0.45); }
+.home-pydemo-out pre { white-space: pre-wrap; word-break: break-word; color: var(--home-white); }
+.home-pydemo-note { font-size: 0.85rem; color: rgb(252 244 232 / 0.6); font-family: var(--font-home-sans), system-ui, sans-serif; }
+.home-pydemo-error { color: #f4b4a4; overflow-wrap: anywhere; }
+.home-pydemo-error p + p { margin-top: 0.35rem; }
+.home-pydemo-try {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.7rem 0.8rem 0.9rem;
+  border-top: 1px solid rgb(252 244 232 / 0.08);
+}
+.home-pydemo-try button {
+  min-height: 2.5rem;
+  border-radius: 9999px;
+  border: 1px solid rgb(252 244 232 / 0.22);
+  padding: 0 0.9rem;
+  font-family: var(--font-home-sans), system-ui, sans-serif;
+  font-size: 0.85rem;
+  color: rgb(252 244 232 / 0.9);
+  transition: background 0.2s, border-color 0.2s;
+}
+.home-pydemo-try button:hover { background: rgb(252 244 232 / 0.08); border-color: rgb(252 244 232 / 0.4); }
+.home-pydemo :focus-visible { outline: 2px solid var(--home-leaf); outline-offset: 2px; }
+/* The edit line draws its own ring (focus-within), so the field itself needs none. */
+.home-pydemo .home-pydemo-input:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .home-pydemo-hint { animation: none; }
+  .home-pydemo-run { transition: none; }
+}
