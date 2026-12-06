@@ -51,7 +51,7 @@ export default function ProjectsPage() {
             Projects
           </p>
           <h1 className="home-display mt-3 max-w-3xl text-[2rem] leading-[1.05] tracking-[-0.02em] md:text-[2.75rem] lg:text-[3.25rem]">
-            Build something real, one small step at a time
+            Make something with code
           </h1>
           <p className="mt-4 max-w-2xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
             Guided projects for when you&apos;ve learned a little and want to make something with it.

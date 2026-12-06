@@ -39,7 +39,7 @@ const faqs: Faq[] = [
   {
     question: "How is CodeWithPurpose recognised?",
     answer:
-      "We're recognised by the U.S. House of Representatives for tremendous leadership and service to our community. Representative Mark DeSaulnier formally recognised our work in March 2026.",
+      "Representative Mark DeSaulnier of the U.S. House of Representatives recognised our work in March 2026.",
   },
 ];
 
@@ -99,17 +99,6 @@ export function FaqSection() {
           <Accordion.Root multiple className="mx-auto mt-8 flex max-w-[51rem] flex-col gap-2">
             {faqs.map((faq) => <FaqItem key={faq.question} faq={faq} />)}
           </Accordion.Root>
-          <div className="mx-auto mt-8 max-w-[51rem] rounded-xl border-[0.5px] border-[var(--home-hairline)] bg-[var(--home-page)] px-5 py-7 sm:px-6 sm:py-8 md:px-10 md:py-10">
-            <h3 className="text-lg font-medium md:text-xl">Why we keep it free</h3>
-            <blockquote className="mt-4 text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
-              &ldquo;Every dollar helps us build a more inclusive future where code
-              is a tool for good. Whether it&apos;s $5 or $500, you&apos;re helping a
-              student start learning today.&rdquo;
-            </blockquote>
-            <p className="mt-4 text-sm text-[var(--home-ink-quiet)]">
-              Shreyan, Samanyu &amp; Bruhatt
-            </p>
-          </div>
         </div>
       </section>
     </div>
