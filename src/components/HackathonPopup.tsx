@@ -1,6 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { X } from "lucide-react";
 import { HACKATHON_HREF } from "@/lib/links";
