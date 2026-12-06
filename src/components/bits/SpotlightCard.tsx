@@ -260,8 +260,9 @@ const SpotlightCard = ({
       focus = event.target;
       wake();
     };
-    const onFocusOut = (event: FocusEvent) => {
-      if (root.contains(event.relatedTarget as Node | null)) return;
+    // Always clear: if focus moved to another element in the card, its focusin (which fires
+    // right after this) sets the new target before the next frame draws.
+    const onFocusOut = () => {
       focus = null;
       wake();
     };

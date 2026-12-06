@@ -1,6 +1,7 @@
 "use client";
 
 import type { CSSProperties, ReactNode } from 'react'
+import { useReducedMotion } from 'motion/react'
 import DecryptedText from '@/components/bits/DecryptedText'
 import Magnet from '@/components/bits/Magnet'
 import RotatingText from '@/components/bits/RotatingText'
@@ -55,9 +56,12 @@ export function Shine({ text, className, dark = false }: { readonly text: string
 
 /** A short word swaps for the next one every few seconds. */
 export function Rotate({ words, className }: { readonly words: readonly string[]; readonly className?: string }) {
+  // Under reduced motion it holds on the first word instead of cycling.
+  const isReduced = useReducedMotion() ?? false
   return (
     <RotatingText
       texts={[...words]}
+      auto={!isReduced}
       rotationInterval={2200}
       staggerDuration={0.02}
       staggerFrom="last"

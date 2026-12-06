@@ -14,8 +14,11 @@ const IntroScreen = lazy(() =>
   ),
 );
 
-/** How long to wait for the film's first frame before running the clock anyway. */
-const FILM_START_TIMEOUT_MS = 4000;
+/**
+ * The longest the loader waits for the film's first frame and the fonts together before it runs
+ * its clock anyway. A stalled font or film can never hold the cover and scroll lock up longer.
+ */
+const READY_TIMEOUT_MS = 4000;
 
 const sleep = (ms: number) => new Promise<void>((resolve) => window.setTimeout(resolve, ms));
 
@@ -71,7 +74,7 @@ export function IntroGate() {
     let isCancelled = false;
     const ready =
       phase === "loading"
-        ? Promise.all([Promise.race([filmStarted, sleep(FILM_START_TIMEOUT_MS)]), document.fonts?.ready])
+        ? Promise.race([Promise.all([filmStarted, document.fonts?.ready]), sleep(READY_TIMEOUT_MS)])
         : Promise.resolve();
     void ready.then(() => sleep(INTRO_TIMING[phase])).then(() => {
       if (!isCancelled) setPhase(phase === "loading" ? "wipe" : "done");

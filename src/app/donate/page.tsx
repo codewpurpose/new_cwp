@@ -122,7 +122,7 @@ export default function DonatePage() {
         </div>
       </PageSection>
 
-      <PageSection className="border-t-[0.5px] border-[var(--home-hairline)] bg-[#1e3c2c]">
+      <PageSection className="home-dark border-t-[0.5px] border-[var(--home-hairline)]">
         <div className="mx-auto max-w-3xl text-center text-[#dbefdb]">
           <p className="home-label mb-4">
             <DecodeLabel text="From the team" />

@@ -12,8 +12,9 @@
   background: var(--home-page);
   color: var(--home-ink);
 }
-/* Headings use Fraunces, the same display face as the CWP Events site. */
-.cartoon-home h2,
+/* Headings use Fraunces, the same display face as the CWP Events site.
+ * .home-title headings keep their own weight and tracking. */
+.cartoon-home h2:not(.home-title),
 .cartoon-home .home-serif {
   font-family: var(--font-home-serif), Georgia, serif;
   font-weight: 420;

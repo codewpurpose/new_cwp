@@ -7,9 +7,11 @@ import {
   useRef,
   useState,
   type CSSProperties,
+  type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent
 } from 'react';
 import { motion } from 'motion/react';
+import { useHydrated } from '@/lib/site-motion';
 import type { HTMLMotionProps } from 'motion/react';
 
 const FADE_FLOOR = 0.16;
@@ -560,6 +562,8 @@ export default function DecryptedText({
     return result;
   }, [chars]);
 
+  // The server and the hydration pass show the real text, so it reads fine without JavaScript.
+  const hydrated = useHydrated();
   const tinted = Boolean(scrambleColor);
   const fading = effect === 'fade';
   const flipping = effect === 'flip';
@@ -589,7 +593,16 @@ export default function DecryptedText({
   const animateProps = hoverable
     ? { onMouseEnter: handleMouseEnter, onMouseMove: handleMouseMove, onMouseLeave: handleMouseLeave }
     : animateOn === 'click'
-      ? { onClick: handleClick }
+      ? {
+          onClick: handleClick,
+          role: 'button',
+          tabIndex: 0,
+          onKeyDown: (event: ReactKeyboardEvent<HTMLSpanElement>) => {
+            if (event.key !== 'Enter' && event.key !== ' ') return;
+            event.preventDefault();
+            handleClick();
+          }
+        }
       : {};
 
   return (
@@ -609,7 +622,7 @@ export default function DecryptedText({
             <span key={group.key} className="whitespace-nowrap">
               {group.letters.map(index => {
                 const char = chars[index];
-                const revealed = frame.revealed[index] ?? true;
+                const revealed = !hydrated || (frame.revealed[index] ?? true);
                 return (
                   <span
                     key={index}

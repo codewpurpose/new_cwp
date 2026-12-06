@@ -104,7 +104,8 @@ let colorContext: CanvasRenderingContext2D | null = null;
 const toRgb = (color: string): Rgb => {
   colorContext = colorContext ?? document.createElement('canvas').getContext('2d');
   if (!colorContext) return WHITE;
-  colorContext.fillStyle = '#000000';
+  // An invalid colour leaves this reset in place, so it falls back to white like WHITE above.
+  colorContext.fillStyle = '#ffffff';
   colorContext.fillStyle = color;
   const value = String(colorContext.fillStyle);
   if (value.startsWith('#')) {

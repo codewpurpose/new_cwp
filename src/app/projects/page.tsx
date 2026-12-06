@@ -52,7 +52,7 @@ export default function ProjectsPage() {
           <HeroTitle
             title="Build something real, one small step at a time"
             accent="something real"
-            className="home-title max-w-5xl text-[clamp(2rem,9vw,2.6rem)] sm:text-[3.4rem] lg:text-[4.25rem]"
+            className="home-title max-w-5xl text-[clamp(2rem,9vw,2.6rem)] sm:text-[3.4rem] lg:text-[4.25rem] xl:text-[4.75rem]"
           />
           <p className="mt-4 max-w-2xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
             Guided projects for when you&apos;ve learned a little and want to make something with it.

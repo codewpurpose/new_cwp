@@ -1,7 +1,12 @@
 /** The first-visit entrance on the home page: a short 3D loader film, then a slanted wipe. */
 export type IntroPhase = "loading" | "wipe" | "done";
 
-export const INTRO_TIMING = { loading: 2200, wipe: 1100 } as const;
+/**
+ * Milliseconds. The loading phase runs from the film's first frame; scene.ts derives its burst and
+ * end from these, so the logo finishes landing (about 2.2s), bursts just before the wipe starts,
+ * and stops drawing once the wipe is over.
+ */
+export const INTRO_TIMING = { loading: 2600, wipe: 1100 } as const;
 export const INTRO_SEEN_KEY = "cwp-intro-seen";
 /** Set on <html> before first paint by the inline script in the root layout. */
 export const INTRO_ATTR = "data-intro";
@@ -12,6 +17,8 @@ export const INTRO_LIVE_ATTR = "data-intro-live";
  * the loading state itself, so the page always scrolls and the headline always rises.
  */
 export const INTRO_FALLBACK_MS = 7400;
+/** Set on <html> by the boot script on every page: CSS hides text awaiting a JS effect only then. */
+export const JS_ATTR = "data-js";
 
 /**
  * Runs in <head> before the page paints: decides whether this visit plays the intro, and if so
@@ -21,6 +28,7 @@ export const INTRO_FALLBACK_MS = 7400;
  * releases the page if IntroGate never starts.
  */
 export const INTRO_BOOT_SCRIPT = `(function(){try{
+document.documentElement.setAttribute("${JS_ATTR}","");
 var p=location.pathname;
 if(p!=="/")return;
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;

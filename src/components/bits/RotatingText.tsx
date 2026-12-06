@@ -133,8 +133,9 @@ const readableText = (color: string): string | undefined => {
     const digits = hex[1].length < 6 ? [...hex[1].slice(0, 3)].map(c => c + c).join('') : hex[1].slice(0, 6);
     rgb = [0, 2, 4].map(i => parseInt(digits.slice(i, i + 2), 16));
   } else {
-    const fn = value.match(/^rgba?\(\s*([\d.]+)[\s,]+([\d.]+)[\s,]+([\d.]+)/i);
-    if (fn) rgb = fn.slice(1, 4).map(Number);
+    // Channels may be 0-255 numbers or percentages: rgb(100% 50% 0%).
+    const fn = value.match(/^rgba?\(\s*([\d.]+%?)[\s,]+([\d.]+%?)[\s,]+([\d.]+%?)/i);
+    if (fn) rgb = fn.slice(1, 4).map(part => (part.endsWith('%') ? parseFloat(part) * 2.55 : Number(part)));
   }
   if (!rgb) return undefined;
   const [r, g, b] = rgb.map(channel => {
@@ -179,7 +180,9 @@ const RotatingText = forwardRef<RotatingTextRef, RotatingTextProps>((props, ref)
   const [hovered, setHovered] = useState(false);
   const indexRef = useRef(0);
   const onNextRef = useRef(onNext);
-  onNextRef.current = onNext;
+  useLayoutEffect(() => {
+    onNextRef.current = onNext;
+  });
 
   const contentRef = useRef<HTMLSpanElement | null>(null);
   const width = useMotionValue<number | string>('auto');

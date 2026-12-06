@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { Reveal } from "@/components/Reveal";
 import { DecodeLabel } from "@/components/Fx";
@@ -31,7 +31,7 @@ export function HeroTitle({
       : [title.slice(0, lastSpace + 1), title.slice(lastSpace + 1), ""];
   return (
     <h1 className={className} aria-label={title}>
-      <span className="home-rise" style={{ "--line": 0 } as CSSProperties} aria-hidden="true">
+      <span className="home-rise [--line:0]" aria-hidden="true">
         <span>
           {before}
           <em>{em}</em>

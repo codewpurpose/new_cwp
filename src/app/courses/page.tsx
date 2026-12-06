@@ -75,7 +75,7 @@ export default function CoursesPage() {
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)] bg-[var(--home-grey-450)]">
         <p className="home-label mb-4">
-          <DecodeLabel text="Video" />
+          <DecodeLabel text="Photos" />
         </p>
         <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
           See our courses <em>in action</em>

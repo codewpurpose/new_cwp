@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, type CSSProperties, type ReactNode } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useRef, type CSSProperties, type ReactNode } from 'react';
 
 export type ClickSparkShape = 'line' | 'streak' | 'dot' | 'star';
 
@@ -180,14 +180,17 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
       disabled
     };
     const settingsRef = useRef(settings);
-    settingsRef.current = settings;
+    useLayoutEffect(() => {
+      settingsRef.current = settings;
+    });
 
     useEffect(() => {
       const root = rootRef.current;
       const layer = layerRef.current;
       if (!root || !layer) return;
 
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // Read live, so turning reduced motion on or off applies to the next spark.
+      const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
       const bursts: Burst[] = [];
       let raf = 0;
       let lastPress = { time: -1e9, x: 0, y: 0 };
@@ -201,20 +204,20 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
 
       const drawSpark = (ctx: CanvasRenderingContext2D, burst: Burst, spark: Spark, elapsed: number) => {
         const s = burst.settings;
-        const life = reduced ? REDUCED_MS : s.duration * spark.life;
+        const life = motionQuery.matches ? REDUCED_MS : s.duration * spark.life;
         const p = elapsed / life;
         if (p >= 1) return false;
-        const e = reduced ? 0.55 : s.ease(clamp(p, 0, 1));
-        const seconds = reduced ? 0 : elapsed / 1000;
+        const e = motionQuery.matches ? 0.55 : s.ease(clamp(p, 0, 1));
+        const seconds = motionQuery.matches ? 0 : elapsed / 1000;
         const distance = s.radius * spark.reach * e;
         const width = s.width * spark.scale;
-        const fade = reduced ? 1 - p : 1 - smoothstep(s.shape === 'line' ? 0.55 : 0.7, 1, p);
+        const fade = motionQuery.matches ? 1 - p : 1 - smoothstep(s.shape === 'line' ? 0.55 : 0.7, 1, p);
         if (fade <= 0) return true;
         ctx.strokeStyle = spark.color;
         ctx.fillStyle = spark.color;
 
         if (s.shape === 'line') {
-          const length = s.size * spark.scale * (reduced ? 0.5 : Math.pow(1 - p, 1.6));
+          const length = s.size * spark.scale * (motionQuery.matches ? 0.5 : Math.pow(1 - p, 1.6));
           const [x1, y1] = position(burst, spark, distance, seconds);
           const [x2, y2] = position(burst, spark, distance + Math.max(0.01, length), seconds);
           ctx.lineCap = 'round';
@@ -236,8 +239,8 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
         }
 
         if (s.shape === 'streak') {
-          const lag = reduced ? 0 : Math.min(elapsed, 70 + s.size * 4 * spark.scale);
-          const back = reduced ? 0.4 : s.ease(clamp((elapsed - lag) / life, 0, 1));
+          const lag = motionQuery.matches ? 0 : Math.min(elapsed, 70 + s.size * 4 * spark.scale);
+          const back = motionQuery.matches ? 0.4 : s.ease(clamp((elapsed - lag) / life, 0, 1));
           const [hx, hy] = position(burst, spark, distance, seconds);
           const [tx, ty] = position(burst, spark, s.radius * spark.reach * back, Math.max(0, seconds - lag / 1000));
           const dx = hx - tx;
@@ -284,7 +287,7 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
         }
 
         const [x, y] = position(burst, spark, distance, seconds);
-        const twinkle = reduced ? 1 - p : Math.pow(Math.sin(Math.PI * clamp(p * 1.1, 0, 1)), 0.7);
+        const twinkle = motionQuery.matches ? 1 - p : Math.pow(Math.sin(Math.PI * clamp(p * 1.1, 0, 1)), 0.7);
         const radius = s.size * 0.6 * spark.scale * twinkle;
         const rotation = spark.angle + spark.spin * p * Math.PI * 0.5;
         if (radius <= 0.05) return true;
@@ -302,10 +305,10 @@ const ClickSpark = forwardRef<ClickSparkHandle, ClickSparkProps>(
 
       const drawRing = (ctx: CanvasRenderingContext2D, burst: Burst, elapsed: number) => {
         const s = burst.settings;
-        const life = reduced ? REDUCED_MS : s.duration * 0.8;
+        const life = motionQuery.matches ? REDUCED_MS : s.duration * 0.8;
         const p = elapsed / life;
         if (p >= 1) return false;
-        const radius = 2 + s.radius * 0.6 * (reduced ? 0.6 : EASINGS['ease-out'](p));
+        const radius = 2 + s.radius * 0.6 * (motionQuery.matches ? 0.6 : EASINGS['ease-out'](p));
         ctx.globalAlpha = Math.pow(1 - p, 2) * 0.7;
         ctx.strokeStyle = burst.sparks[0]?.color ?? s.colors[0];
         ctx.lineWidth = Math.max(0.5, s.width * (1 - p) * 0.9);

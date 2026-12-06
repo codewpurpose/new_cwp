@@ -372,9 +372,9 @@ const SplitText = ({
           if (revealed) return undefined;
           intro = reveal(true, {
             scrollTrigger:
-              trigger === 'load'
-                ? undefined
-                : { trigger: el, start, once: true, fastScrollEnd: true, anticipatePin: 0.4 },
+              trigger === 'view'
+                ? { trigger: el, start, once: true, fastScrollEnd: true, anticipatePin: 0.4 }
+                : undefined,
             onComplete: () => {
               revealed = true;
               intro = null;
@@ -444,12 +444,13 @@ const SplitText = ({
     <Tag
       key={text}
       ref={ref}
-      className={`split-parent inline-block whitespace-normal ${clip ? 'overflow-hidden' : 'overflow-visible'} ${trigger === 'click' ? 'cursor-pointer' : ''} ${className}`}
+      // split-pending hides the text only while JavaScript is on and the split is not ready
+      // (see events-look.css), so the heading stays readable if scripts never run.
+      className={`split-parent inline-block whitespace-normal ${clip ? 'overflow-hidden' : 'overflow-visible'} ${trigger === 'click' ? 'cursor-pointer' : ''} ${ready ? '' : 'split-pending'} ${className}`}
       style={{
         textAlign,
         wordWrap: 'break-word',
-        color,
-        visibility: ready ? undefined : 'hidden'
+        color
       }}
     >
       {text}

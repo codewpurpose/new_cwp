@@ -13,8 +13,9 @@ import {
 } from 'three'
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js'
 import { logoCells } from './introLogo'
+import { INTRO_TIMING } from './timing'
 
-/** CWP palette (see src/styles/index.css). */
+/** CWP palette (see the --home-* tokens in src/app/events-look.css). */
 const NIGHT = 0x1e3c2c
 const PALETTE = { cream: 0xfcf4e8, sand: 0xf1e7d6, leaf: 0xb2ddb5, forest: 0x397554, moss: 0x2a5038 } as const
 
@@ -25,10 +26,10 @@ const BEATS = {
   assembleLength: 1.25,
   /** How far apart (in time) the left and right edges of the logo land. */
   sweep: 0.55,
-  /** The logo bursts outward past the camera. */
-  burst: 2.65,
-  /** By now the wipe has covered the film, so it stops drawing. */
-  end: 4.4,
+  /** The logo bursts outward past the camera, just before the wipe starts. */
+  burst: INTRO_TIMING.loading / 1000 - 0.15,
+  /** By now the wipe has swept the film away, so it stops drawing. */
+  end: (INTRO_TIMING.loading + INTRO_TIMING.wipe) / 1000,
 } as const
 
 const DEBRIS_COUNT = 150
@@ -154,7 +155,7 @@ export function startIntroScene(canvas: HTMLCanvasElement): () => void {
       const p = easeOutQuint(clamp01((t - voxel.delay) / BEATS.assembleLength))
       const b = easeInCubic(burst)
       dummy.position.lerpVectors(voxel.from, voxel.to, p).addScaledVector(voxel.burst, b)
-      dummy.rotation.set(voxel.spin.x * (1 - p) + b * voxel.spin.x, voxel.spin.y * (1 - p) + b * voxel.spin.y, voxel.spin.z * (1 - p))
+      dummy.rotation.set(voxel.spin.x * (1 - p) + b * voxel.spin.x, voxel.spin.y * (1 - p) + b * voxel.spin.y, voxel.spin.z * (1 - p) + b * voxel.spin.z)
       dummy.scale.setScalar(0.25 + 0.75 * p)
       dummy.updateMatrix()
       logo.setMatrixAt(index, dummy.matrix)

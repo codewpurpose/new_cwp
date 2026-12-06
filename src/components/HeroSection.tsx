@@ -1,4 +1,4 @@
-import type { CSSProperties, ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ABOUT_HREF } from "@/lib/links";
 import { COURSES_HREF } from "@/lib/links";
 import { chapterHref, getChapters } from "@/lib/learn-nav";
@@ -16,10 +16,15 @@ const FIRST_LESSON_HREF = FIRST_PYTHON_CHAPTER
   ? chapterHref("python", FIRST_PYTHON_CHAPTER.slug)
   : TRACK_ROUTES.python.href;
 
-/** Every one of these is a free track under /learn. */
-const TRACK_NAMES = ["Python", "HTML & CSS", "Git & GitHub", "machine learning", "computer vision", "Roblox", "vibecoding"] as const;
+/** Free tracks under /learn, named exactly as their own pages name them. */
+const TRACK_NAMES = (["python", "html-css", "github", "ml", "computer-vision", "roblox", "vibecoding"] as const).map(
+  (id) => TRACK_ROUTES[id].title,
+);
 
-const HEADLINE_LINES: readonly ReactNode[] = ["Learn to code", <em key="em">for free</em>];
+/** The trailing space keeps the two block lines as separate words for screen readers and copy. */
+const HEADLINE_LINES: readonly ReactNode[] = ["Learn to code ", <em key="em">for free</em>];
+/** Static classes (Tailwind needs them whole) that stagger each line's rise. */
+const LINE_DELAY = ["[--line:0]", "[--line:1]"] as const;
 
 export function HeroSection() {
   return (
@@ -35,7 +40,7 @@ export function HeroSection() {
           {/* Each line rises out of its own mask (.home-rise, CSS only). */}
           <h1 className="home-title mt-5 text-center text-[3.1rem] sm:text-[4.25rem] lg:text-[5.5rem] xl:text-[6.5rem]">
             {HEADLINE_LINES.map((line, index) => (
-              <span key={index} className="home-rise" style={{ "--line": index } as CSSProperties}>
+              <span key={index} className={`home-rise ${LINE_DELAY[index]}`}>
                 <span>{line}</span>
               </span>
             ))}

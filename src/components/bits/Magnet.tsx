@@ -54,6 +54,8 @@ type Entry = {
 };
 
 const DEFAULT_SPRING = { stiffness: 170, damping: 16, mass: 1 };
+/** Upper bound on integration steps per frame, for extreme spring settings. */
+const MAX_SUBSTEPS = 240;
 
 const smoothstep = (edge0: number, edge1: number, value: number) => {
   const t = Math.min(1, Math.max(0, (value - edge0) / (edge1 - edge0)));
@@ -234,7 +236,12 @@ const Magnet = ({
         else wrapper.removeAttribute('data-magnet-active');
         settingsRef.current.onActiveChange?.(engaged);
       }
-      const steps = Math.ceil(dt / (1 / 120));
+      // Semi-implicit Euler stays stable while each step is well under 2/omega and 2m/c,
+      // so stiff or light springs get smaller steps instead of blowing up.
+      const sp = settingsRef.current;
+      const omega = Math.sqrt(sp.stiffness / sp.mass);
+      const maxStep = Math.min(1 / 120, 0.5 / omega, sp.damping > 0 ? sp.mass / sp.damping : Infinity);
+      const steps = Math.min(MAX_SUBSTEPS, Math.ceil(dt / maxStep));
       let resting = true;
       for (let i = 0; i < steps; i++) resting = solve(target, dt / steps);
       if (resting) {

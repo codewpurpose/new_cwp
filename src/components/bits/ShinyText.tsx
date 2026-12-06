@@ -254,7 +254,7 @@ const ShinyText = ({
         draw();
         return;
       }
-      const following = s.followPointer && state.inside;
+      const following = s.followPointer && state.inside && !reduce;
       if (following) {
         if (state.pos === null) state.pos = nearest();
         const stiffness = 220;

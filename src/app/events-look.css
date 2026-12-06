@@ -307,3 +307,12 @@
 @media (prefers-reduced-motion: reduce) {
   .home-spot:hover { transform: none; }
 }
+
+/* Text waiting for a React Bits split stays hidden only while JavaScript is on
+ * (data-js comes from the boot script), and shows anyway after 3s in case the
+ * effect's code never arrives. */
+html[data-js] .split-pending {
+  visibility: hidden;
+  animation: split-pending-out 0s linear 3s forwards;
+}
+@keyframes split-pending-out { to { visibility: visible; } }

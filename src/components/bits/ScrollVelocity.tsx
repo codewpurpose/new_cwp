@@ -253,6 +253,8 @@ function VelocityText({
     if (drag.current.travel > 6) {
       event.preventDefault();
       event.stopPropagation();
+      // Only the click that ends a drag is swallowed; a later keyboard click must go through.
+      drag.current.travel = 0;
     }
   };
 

@@ -83,7 +83,7 @@ export default function PlaygroundPage() {
       <section aria-labelledby="how-it-works" className="py-12 md:py-20">
         <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10">
           <p className="home-label mb-4">
-            <DecodeLabel text="How it works" />
+            <DecodeLabel text="Getting started" />
           </p>
           <h2 id="how-it-works" className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">
             How it <em>works</em>

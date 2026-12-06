@@ -30,14 +30,17 @@ function Film({ onStart, onFail }: { onStart: () => void; onFail: () => void }) 
   useEffect(() => {
     const canvas = ref.current;
     if (!canvas) return undefined;
+    let stop: () => void;
     try {
-      const stop = startIntroScene(canvas);
-      onStart();
-      return stop;
-    } catch {
+      stop = startIntroScene(canvas);
+    } catch (error) {
+      // No WebGL (or the scene failed to build): fall back to the plain counter screen.
+      console.error("CWP intro: 3D film unavailable", error);
       onFail();
       return undefined;
     }
+    onStart();
+    return stop;
   }, [onStart, onFail]);
   return <canvas ref={ref} className="absolute inset-0 h-full w-full" />;
 }
