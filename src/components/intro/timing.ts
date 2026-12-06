@@ -5,17 +5,29 @@ export const INTRO_TIMING = { loading: 2200, wipe: 1100 } as const;
 export const INTRO_SEEN_KEY = "cwp-intro-seen";
 /** Set on <html> before first paint by the inline script in the root layout. */
 export const INTRO_ATTR = "data-intro";
+/** Set on <html> by IntroGate once React has taken the intro over from the boot script. */
+export const INTRO_LIVE_ATTR = "data-intro-live";
+/**
+ * If React has not taken over by then (its code failed or never arrived), the boot script lifts
+ * the loading state itself, so the page always scrolls and the headline always rises.
+ */
+export const INTRO_FALLBACK_MS = 7400;
 
 /**
  * Runs in <head> before the page paints: decides whether this visit plays the intro, and if so
  * marks <html> so CSS shows the night cover and holds the headline. Plays only on the home page:
  * anyone who lands on an inner page came from a link and wants that page straight away. Also
- * skipped under reduced motion and on later visits in the same tab.
+ * skipped under reduced motion and on later visits in the same tab. Also arms the fallback that
+ * releases the page if IntroGate never starts.
  */
 export const INTRO_BOOT_SCRIPT = `(function(){try{
 var p=location.pathname;
 if(p!=="/")return;
 if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
 if(sessionStorage.getItem("${INTRO_SEEN_KEY}")==="1")return;
-document.documentElement.setAttribute("${INTRO_ATTR}","loading");
+var r=document.documentElement;
+r.setAttribute("${INTRO_ATTR}","loading");
+setTimeout(function(){
+if(r.getAttribute("${INTRO_ATTR}")==="loading"&&!r.hasAttribute("${INTRO_LIVE_ATTR}"))r.removeAttribute("${INTRO_ATTR}");
+},${INTRO_FALLBACK_MS});
 }catch(e){}})();`;

@@ -1,6 +1,8 @@
 /* First-visit entrance (see components/intro). The boot script in <head> sets
- * html[data-intro="loading"] before the page paints; IntroGate moves it to
- * "wipe" and then removes it. */
+ * html[data-intro="loading"] before the page paints; IntroGate marks
+ * data-intro-live, moves it to "wipe" and then removes both. If IntroGate never
+ * starts, the boot script removes data-intro itself after INTRO_FALLBACK_MS,
+ * which lifts the cover, the scroll lock and the headline pause together. */
 
 /* A night cover that is up from the very first paint, so the page never
  * flashes before the loader's own code arrives. */
@@ -38,6 +40,6 @@ html[data-intro="loading"] .home-rise > span { animation-play-state: paused; }
 }
 .intro-film .intro-counter { color: rgb(252 244 232 / 0.9); }
 
-/* Safety net: if the loader's code never runs, the cover still lifts. */
-html[data-intro="loading"] .intro-cover { animation: intro-cover-out 0.4s ease 7s forwards; }
+/* Fade the cover out just before that fallback removes it, unless React is running the intro. */
+html[data-intro="loading"]:not([data-intro-live]) .intro-cover { animation: intro-cover-out 0.4s ease 7s forwards; }
 @keyframes intro-cover-out { to { opacity: 0; visibility: hidden; } }

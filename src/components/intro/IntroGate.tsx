@@ -1,10 +1,18 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { INTRO_ATTR, INTRO_SEEN_KEY, INTRO_TIMING, type IntroPhase } from "./timing";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { INTRO_ATTR, INTRO_LIVE_ATTR, INTRO_SEEN_KEY, INTRO_TIMING, type IntroPhase } from "./timing";
 
-// three.js is large, so the film loads only on the visits that play it.
-const IntroScreen = lazy(() => import("./IntroScreen").then((module) => ({ default: module.IntroScreen })));
+// three.js is large, so the film loads only on the visits that play it. If its chunk fails to
+// load, render nothing: the clock below still runs, so the wipe and release happen on time.
+type IntroScreenProps = { readonly phase: IntroPhase; readonly onStart: () => void };
+const NoFilm = (): ReactNode => null;
+const IntroScreen = lazy(() =>
+  import("./IntroScreen").then(
+    (module): { default: (props: IntroScreenProps) => ReactNode } => ({ default: module.IntroScreen }),
+    () => ({ default: NoFilm }),
+  ),
+);
 
 /** How long to wait for the film's first frame before running the clock anyway. */
 const FILM_START_TIMEOUT_MS = 4000;
@@ -52,11 +60,13 @@ export function IntroGate() {
     if (phase === "done") {
       if (hasPlayed.current) {
         root.removeAttribute(INTRO_ATTR);
+        root.removeAttribute(INTRO_LIVE_ATTR);
         markIntroSeen();
       }
       return undefined;
     }
     hasPlayed.current = true;
+    root.setAttribute(INTRO_LIVE_ATTR, "");
     root.setAttribute(INTRO_ATTR, phase);
     let isCancelled = false;
     const ready =
