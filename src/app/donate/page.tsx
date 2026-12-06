@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import Link from "next/link";
-import { PageSection } from "@/components/PageHero";
+import { HeroTitle, PageSection } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
 import ScrollReveal from "@/components/reactbits/ScrollReveal";
@@ -53,9 +54,8 @@ export default function DonatePage() {
         <div aria-hidden="true" className="cwp-hero-bg absolute inset-0" />
         <div className="relative mx-auto grid w-full max-w-[85rem] items-start gap-10 px-5 md:px-10 lg:grid-cols-2">
           <Reveal>
-            <h1 className="home-display text-[2rem] leading-[1.05] tracking-[-0.02em] md:text-[2.75rem] lg:text-[3.25rem]">
-              Help a student start learning today
-            </h1>
+            <p className="home-label mb-5">Donate</p>
+            <HeroTitle title="Help a student start learning today" accent="start learning" />
             <p className="mt-5 max-w-xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
               Every dollar helps us build a more inclusive future where code is a
               tool for good. CodeWithPurpose is fiscally sponsored by Hack Club,
@@ -122,10 +122,13 @@ export default function DonatePage() {
         </div>
       </PageSection>
 
-      <PageSection className="border-t-[0.5px] border-[var(--home-hairline)] bg-[#1e3c2c]">
+      <PageSection className="home-dark border-t-[0.5px] border-[var(--home-hairline)]">
         <div className="mx-auto max-w-3xl text-center text-[#dbefdb]">
+          <p className="home-label mb-4">
+            <DecodeLabel text="From the team" />
+          </p>
           <h2 className="home-serif text-[1.75rem] text-[#f9f9f9] md:text-[2.5rem]">
-            A Note From Our Team
+            A Note From <em>Our Team</em>
           </h2>
           <blockquote className="mt-6 text-lg leading-[1.6] md:text-xl">
             <ScrollReveal text="“Every dollar helps us build a more inclusive future where code is a tool for good. Whether it’s $5 or $500, you’re helping a student start learning today.”" />

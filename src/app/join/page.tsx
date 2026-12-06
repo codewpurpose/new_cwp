@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DecodeLabel, Spot } from "@/components/Fx";
 import Link from "next/link";
 import { PageHero, PageSection } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -62,6 +63,8 @@ export default function JoinPage() {
   return (
     <PageShell>
       <PageHero
+        accent="learn to code"
+        label="Join us"
         title="Help more students learn to code"
         description="Teach, mentor, or start a CodeWithPurpose chapter in your community, wherever you live."
         image={images.danvilleSanRamon}
@@ -83,17 +86,21 @@ export default function JoinPage() {
         <div className="grid gap-4 md:grid-cols-2">
           {roles.map((role, index) => (
             <Reveal key={role.title} delay={index * 0.06} className="h-full">
-              <div className="home-card home-lift h-full rounded-xl p-6 md:p-8">
-                <h2 className="text-xl">{role.title}</h2>
+              <Spot className="home-spot h-full">
+                <span className="home-chip">{String(index + 1).padStart(2, "0")}</span>
+                <h2 className="home-serif mt-5 text-[1.5rem] leading-[1.1]">{role.title}</h2>
                 <p className="mt-3 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">
                   {role.body}
                 </p>
-              </div>
+              </Spot>
             </Reveal>
           ))}
         </div>
         <div id="chapters" className="home-card mt-6 scroll-mt-28 rounded-xl p-6 md:p-8">
-          <h2 className="text-xl">Start a chapter in your community</h2>
+          <p className="home-label mb-4">
+            <DecodeLabel text="Chapters" />
+          </p>
+          <h2 className="home-serif text-[1.6rem] leading-[1.1] md:text-[2rem]">Start a chapter in <em>your community</em></h2>
           <p className="mt-2 max-w-2xl text-[var(--home-ink-soft)]">
             Bring students together to learn and host coding workshops at your school, college, or community organisation. Tell us where you are and what you would like to organise.
           </p>
@@ -105,7 +112,10 @@ export default function JoinPage() {
         </div>
         <div id="host-workshop" className="home-card mt-6 flex scroll-mt-28 flex-wrap items-center justify-between gap-4 rounded-xl p-6 md:p-8">
           <div className="max-w-2xl">
-            <h2 className="text-xl">Bring a workshop to your school or community</h2>
+            <p className="home-label mb-4">
+              <DecodeLabel text="Workshops" />
+            </p>
+            <h2 className="home-serif text-[1.6rem] leading-[1.1] md:text-[2rem]">Bring a workshop to your <em>school or community</em></h2>
             <p className="mt-2 text-[var(--home-ink-soft)]">
               Tell us who you want to reach, where the group meets, and what students
               would like to learn. You can also{" "}

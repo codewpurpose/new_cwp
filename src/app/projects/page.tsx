@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HeroTitle } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { ProjectFilter, type ProjectCardItem } from "@/components/projects/ProjectFilter";
 import { COURSES_HREF, PLAYGROUND_HREF, PROJECTS_HREF } from "@/lib/links";
@@ -47,12 +48,12 @@ export default function ProjectsPage() {
       <section className="relative overflow-hidden border-b-[0.5px] border-[var(--home-hairline)] bg-[var(--home-page)] pt-10 pb-12 md:pt-14 md:pb-16">
         <div aria-hidden="true" className="cwp-hero-bg absolute inset-0" />
         <div className="relative mx-auto w-full max-w-[85rem] px-5 md:px-10">
-          <p className="font-[family-name:var(--learn-font-mono)] text-[0.8125rem] font-medium uppercase tracking-[0.12em] text-[var(--home-link-green)]">
-            Projects
-          </p>
-          <h1 className="home-display mt-3 max-w-3xl text-[2rem] leading-[1.05] tracking-[-0.02em] md:text-[2.75rem] lg:text-[3.25rem]">
-            Build something real, one small step at a time
-          </h1>
+          <p className="home-label mb-5">Projects</p>
+          <HeroTitle
+            title="Build something real, one small step at a time"
+            accent="something real"
+            className="home-title max-w-5xl text-[clamp(2rem,9vw,2.6rem)] sm:text-[3.4rem] lg:text-[4.25rem] xl:text-[4.75rem]"
+          />
           <p className="mt-4 max-w-2xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
             Guided projects for when you&apos;ve learned a little and want to make something with it.
             Everything runs free in your browser, with nothing to install.

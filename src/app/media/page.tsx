@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import { MediaLibrary } from "@/components/media/MediaLibrary";
 import { PageHero, PageSection } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -30,6 +31,8 @@ export default async function MediaPage() {
   return (
     <PageShell>
       <PageHero
+        accent="Videos"
+        label="Media"
         title="Videos from CodeWithPurpose"
         description="Watch short coding lessons and videos about our students and workshops."
       >
@@ -47,7 +50,10 @@ export default async function MediaPage() {
       <PageSection>
         <div className="mb-8 flex flex-col gap-4 border-b border-[var(--home-hairline)] pb-6 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">The collection</h2>
+            <p className="home-label mb-4">
+              <DecodeLabel text="01 / Collection" />
+            </p>
+            <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">The <em>collection</em></h2>
             <p className="mt-2 max-w-2xl text-[var(--home-ink-soft)]">
               Start with a lesson, stay for a student story, or see what we&apos;re
               building next.

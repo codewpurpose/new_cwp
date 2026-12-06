@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Code2, Globe, MessageCircle, X } from "lucide-react";
@@ -73,6 +74,8 @@ export default function AiCodingResourcesPage() {
   return (
     <PageShell>
       <PageHero
+        accent="with AI"
+        label="AI resources"
         title="Learn to code with AI, the right way"
         description="AI can explain errors, give hints and review your work. Used well, it helps you learn faster. This page shows you how."
       >
@@ -251,8 +254,11 @@ export default function AiCodingResourcesPage() {
       {/* Next steps */}
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
         <div className="rounded-[24px] bg-[var(--home-pistachio)] px-6 py-10 text-center md:px-10 md:py-14">
+          <p className="home-label mb-4">
+            <DecodeLabel text="Next step" />
+          </p>
           <h2 className="home-serif mx-auto max-w-2xl text-[1.75rem] leading-[1.1] text-balance md:text-[2.25rem]">
-            Ready to build something?
+            Ready to build <em>something?</em>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
             Our free Vibe Coding course walks you through building real projects with AI, one step at a time.

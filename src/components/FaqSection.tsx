@@ -1,6 +1,7 @@
 "use client";
 
 import { Accordion } from "@base-ui/react/accordion";
+import { DecodeLabel, Shine } from "@/components/Fx";
 import { CONTACT_HREF } from "@/lib/links";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
@@ -45,10 +46,10 @@ const faqs: Faq[] = [
 
 function FaqItem({ faq }: { faq: Faq }) {
   return (
-    <Accordion.Item value={faq.question} className="home-card rounded-xl">
+    <Accordion.Item value={faq.question} className="home-rule">
       <Accordion.Header className="m-0">
-        <Accordion.Trigger className="group flex w-full cursor-pointer items-center justify-between gap-3 p-5 text-left sm:gap-4 sm:p-6 md:p-8">
-          <span className="text-lg leading-[1.2] md:text-xl">
+        <Accordion.Trigger className="home-row-link group flex w-full cursor-pointer items-center justify-between gap-3 py-5 text-left sm:gap-4 md:py-7">
+          <span className="home-row-text home-serif text-xl leading-[1.2] md:text-[1.625rem]">
             {faq.question}
           </span>
           <svg
@@ -68,7 +69,7 @@ function FaqItem({ faq }: { faq: Faq }) {
       </Accordion.Header>
       <Accordion.Panel className="faq-panel">
         <div className="overflow-hidden">
-          <p className="px-5 pb-5 text-sm leading-[1.5] text-[var(--home-ink-soft)] sm:px-6 sm:pb-6 md:px-8 md:pb-8 md:text-[15px]">
+          <p className="max-w-[40rem] pb-6 text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:pb-8 md:text-base">
             {faq.answer}
           </p>
         </div>
@@ -77,14 +78,17 @@ function FaqItem({ faq }: { faq: Faq }) {
   );
 }
 
-export function FaqSection() {
+export function FaqSection({ label = "06 / Questions" }: { label?: string }) {
   return (
     <div id="faq" className="scroll-mt-24">
       <JsonLd data={faqJsonLd(faqs)} />
       <section>
         <div className="mx-auto w-full max-w-[85rem] px-5 md:px-10">
-          <h2 className="home-serif text-center text-2xl md:text-3xl">
-            What students and families usually ask
+          <p className="home-label justify-center">
+            <DecodeLabel text={label} />
+          </p>
+          <h2 className="home-serif mx-auto mt-4 max-w-3xl text-center text-[2rem] leading-[1.04] md:text-[3rem]">
+            What students and families <em>usually ask</em>
           </h2>
           <p className="mt-3 text-center text-[15px] leading-snug text-[var(--home-ink-soft)]">
             {"Still have a question? "}
@@ -96,12 +100,14 @@ export function FaqSection() {
             </a>
             .
           </p>
-          <Accordion.Root multiple className="mx-auto mt-8 flex max-w-[51rem] flex-col gap-2">
+          <Accordion.Root multiple className="mx-auto mt-10 flex max-w-[51rem] flex-col border-b border-dashed border-[var(--home-hairline-strong)]">
             {faqs.map((faq) => <FaqItem key={faq.question} faq={faq} />)}
           </Accordion.Root>
-          <div className="mx-auto mt-8 max-w-[51rem] rounded-xl border-[0.5px] border-[var(--home-hairline)] bg-[var(--home-page)] px-5 py-7 sm:px-6 sm:py-8 md:px-10 md:py-10">
-            <h3 className="text-lg font-medium md:text-xl">Why we keep it free</h3>
-            <blockquote className="mt-4 text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
+          <div className="mx-auto mt-12 max-w-[51rem] rounded-xl bg-[var(--home-sand)] px-5 py-8 sm:px-8 md:px-12 md:py-12">
+            <p className="home-label">
+              <Shine text="Why we keep it free" />
+            </p>
+            <blockquote className="home-serif mt-5 text-xl leading-[1.4] md:text-[1.6rem]">
               &ldquo;Every dollar helps us build a more inclusive future where code
               is a tool for good. Whether it&apos;s $5 or $500, you&apos;re helping a
               student start learning today.&rdquo;
