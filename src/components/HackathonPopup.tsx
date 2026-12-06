@@ -55,7 +55,9 @@ export function HackathonPopup() {
     // Only listen while it's on screen: Escape on a quiet page must not dismiss it unseen.
     if (!isVisible) return undefined;
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
+      // Other dialogs and editors use Escape for their own controls.
+      if (event.target instanceof Element && event.target.closest('[role="dialog"], dialog, textarea, input, select, [contenteditable="true"]')) return;
       setIsOpen(false);
       rememberDismissed();
     };
