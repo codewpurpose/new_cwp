@@ -40,6 +40,8 @@ export const JOIN_HREF = "/join/";
 export const IMPACT_HREF = "/impact/";
 export const CONTACT_HREF = "/contact/";
 export const DONATE_HREF = "/donate/";
+/** CWP Events: the hackathon and event calendar, a separate site on GitHub Pages. */
+export const EVENTS_HREF = "https://codewpurpose.github.io/events-cwp/";
 export const HOME_HREF = "/";
 
 export const CONGRESS_LETTER_HREF =
@@ -132,6 +134,7 @@ export const NAV_LINKS = [
   { label: "Chapters", href: CHAPTERS_HREF },
   { label: "Stories", href: IMPACT_HREF },
   { label: "Contact", href: CONTACT_HREF },
+  { label: "Events", href: EVENTS_HREF },
   { label: "AI Resources", href: AI_RESOURCES_HREF },
   { label: "Code Playground", href: PLAYGROUND_HREF },
 ] as const;
