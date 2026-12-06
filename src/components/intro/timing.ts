@@ -36,6 +36,9 @@ if(sessionStorage.getItem("${INTRO_SEEN_KEY}")==="1")return;
 var r=document.documentElement;
 r.setAttribute("${INTRO_ATTR}","loading");
 setTimeout(function(){
-if(r.getAttribute("${INTRO_ATTR}")==="loading"&&!r.hasAttribute("${INTRO_LIVE_ATTR}"))r.removeAttribute("${INTRO_ATTR}");
+if(r.getAttribute("${INTRO_ATTR}")==="loading"&&!r.hasAttribute("${INTRO_LIVE_ATTR}")){
+r.removeAttribute("${INTRO_ATTR}");
+try{sessionStorage.setItem("${INTRO_SEEN_KEY}","1");}catch(e){}
+}
 },${INTRO_FALLBACK_MS});
 }catch(e){}})();`;

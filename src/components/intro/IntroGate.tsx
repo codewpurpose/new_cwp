@@ -6,7 +6,12 @@ import { INTRO_ATTR, INTRO_LIVE_ATTR, INTRO_SEEN_KEY, INTRO_TIMING, type IntroPh
 // three.js is large, so the film loads only on the visits that play it. If its chunk fails to
 // load, render nothing: the clock below still runs, so the wipe and release happen on time.
 type IntroScreenProps = { readonly phase: IntroPhase; readonly onStart: () => void };
-const NoFilm = (): ReactNode => null;
+function NoFilm({ onStart }: IntroScreenProps): ReactNode {
+  useEffect(() => {
+    onStart();
+  }, [onStart]);
+  return null;
+}
 const IntroScreen = lazy(() =>
   import("./IntroScreen").then(
     (module): { default: (props: IntroScreenProps) => ReactNode } => ({ default: module.IntroScreen }),
