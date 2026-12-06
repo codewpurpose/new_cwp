@@ -127,6 +127,8 @@ export const SUBSTACK_EMBED_SRC = "https://codewithpurpose.substack.com/embed";
 
 export const NAV_LINKS = [
   { label: "Courses", href: COURSES_HREF },
+  // Before Projects: the More menu keeps this order, and Events leads it.
+  { label: "Events", href: EVENTS_HREF },
   { label: "Projects", href: PROJECTS_HREF },
   { label: "Media", href: MEDIA_HREF },
   { label: "About Us", href: ABOUT_HREF },
@@ -134,7 +136,6 @@ export const NAV_LINKS = [
   { label: "Chapters", href: CHAPTERS_HREF },
   { label: "Stories", href: IMPACT_HREF },
   { label: "Contact", href: CONTACT_HREF },
-  { label: "Events", href: EVENTS_HREF },
   { label: "AI Resources", href: AI_RESOURCES_HREF },
   { label: "Code Playground", href: PLAYGROUND_HREF },
 ] as const;
