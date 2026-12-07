@@ -341,3 +341,78 @@
   .home-pydemo-hint { animation: none; }
   .home-pydemo-run { transition: none; }
 }
+
+/* ---- Home: hackathon promo (Three.js keycaps) ---- */
+.home-hack-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  min-height: 15rem;
+  background: radial-gradient(60% 55% at 50% 50%, rgb(178 221 181 / 0.16), transparent 70%);
+  touch-action: pan-y;
+}
+@media (min-width: 1024px) {
+  .home-hack-stage { aspect-ratio: auto; height: 100%; min-height: 30rem; }
+}
+.home-hack-fallback {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font: 800 clamp(3rem, 14vw, 7rem) / 1 var(--font-home-sans, system-ui), sans-serif;
+  letter-spacing: 0.08em;
+  color: var(--home-leaf);
+}
+.home-hack-chip {
+  border: 1px solid rgb(252 244 232 / 0.22);
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.85rem;
+  color: rgb(252 244 232 / 0.88);
+}
+
+/* ---- Social links (header icons, menu and section pills) ---- */
+.home-social-icon {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: rgba(255, 251, 245, 0.88);
+  border: 1px solid rgba(30, 60, 44, 0.12);
+  color: var(--home-night, #1e3c2c);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.home-social-icon:hover,
+.home-social-icon:focus-visible {
+  background: var(--home-night, #1e3c2c);
+  color: #fcf4e8;
+  transform: translateY(-2px);
+}
+.home-social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.5rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: 999px;
+  border: 1px solid var(--home-hairline-strong, rgba(30, 60, 44, 0.18));
+  font-size: 0.92rem;
+  font-weight: 500;
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+.home-social-pill:hover,
+.home-social-pill:focus-visible {
+  background: var(--home-night, #1e3c2c);
+  border-color: var(--home-night, #1e3c2c);
+  color: #fcf4e8;
+  transform: translateY(-2px);
+}
+.home-dark .home-social-pill:hover,
+.home-dark .home-social-pill:focus-visible {
+  background: var(--home-leaf, #b2ddb5);
+  border-color: var(--home-leaf, #b2ddb5);
+  color: var(--home-night, #1e3c2c);
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-social-icon, .home-social-pill { transition: none; }
+  .home-social-icon:hover, .home-social-pill:hover { transform: none; }
+}

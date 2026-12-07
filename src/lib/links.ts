@@ -35,6 +35,8 @@ export const CHAPTER_APPLICATION_HREF = "https://docs.google.com/forms/d/e/1FAIp
 export const JOIN_HREF = "/join/";
 /** The first CWP hackathon. Date not picked yet, so the page never shows one. */
 export const HACKATHON_HREF = "/hackathon/";
+/** The events site, where the hackathon (and later events) are announced. */
+export const EVENTS_HREF = "https://events.codewithpurpose.org/";
 /**
  * Impact and the blog are one page. `/blog` 308s here (next.config.ts); only
  * the individual posts still live under /blog/<slug>.

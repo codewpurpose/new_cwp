@@ -1,6 +1,7 @@
 import "./cartoon-home.css";
 import { SiteHeader } from "@/components/SiteHeader";
 import { HomeHero } from "@/components/home/HomeHero";
+import { HomeHackathon } from "@/components/home/hackathon/HomeHackathon";
 import { HomeStatement } from "@/components/home/HomeStatement";
 import { HomeTracks } from "@/components/home/HomeTracks";
 import { HomeCourses } from "@/components/home/HomeCourses";
@@ -23,6 +24,7 @@ export default function Home() {
       <SiteHeader />
       <main id="main-content" className="home-flow">
         <HomeHero lessonCount={LESSON_COUNT} />
+        <HomeHackathon />
         <HomeStatement />
         <HomeBinary />
         <HomeCourses />

@@ -3,9 +3,10 @@ import { DecodeLabel } from "@/components/Fx";
 import { PageSection } from "@/components/PageHero";
 import { TicketHero } from "@/components/heroes/BoldHeroes";
 import { PageShell } from "@/components/PageShell";
+import { KodaPeek } from "@/components/koda/KodaPeek";
 import Magnet from "@/components/reactbits/Magnet";
 import { images } from "@/lib/images";
-import { CONTACT_EMAIL_HREF, DISCORD_HREF, INSTAGRAM_HREF } from "@/lib/links";
+import { CONTACT_EMAIL_HREF, DISCORD_HREF, EVENTS_HREF, INSTAGRAM_HREF } from "@/lib/links";
 
 /*
  * Facts only. The date is not picked yet, so nothing on this page names one.
@@ -83,24 +84,30 @@ export default function HackathonPage() {
             Join our Discord
           </a>
         </Magnet>
+        <a href={EVENTS_HREF} target="_blank" rel="noreferrer" className="home-btn home-btn-outline">
+          Visit the events site <span aria-hidden="true">↗</span>
+        </a>
         <a href="#faq" className="home-btn home-btn-outline">
           Date coming soon
         </a>
       </TicketHero>
 
       <PageSection>
-        <div className="home-dark rounded-xl px-5 py-10 sm:px-8 md:px-14 md:py-14">
-          <p className="home-label">
-            <DecodeLabel text="At a glance" />
-          </p>
-          <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
-            {facts.map((fact) => (
-              <li key={fact.title} className="home-rule py-6">
-                <h2 className="home-serif text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.05]">{fact.title}</h2>
-                <p className="mt-2 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{fact.body}</p>
-              </li>
-            ))}
-          </ul>
+        <div className="relative mt-12">
+          <KodaPeek clip="climb" drift={50} className="right-4 md:right-16 lg:[--koda-w:10rem] lg:[--koda-tuck:3.75rem]" />
+          <div className="home-dark relative z-[1] rounded-xl px-5 py-10 sm:px-8 md:px-14 md:py-14">
+            <p className="home-label">
+              <DecodeLabel text="At a glance" />
+            </p>
+            <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+              {facts.map((fact) => (
+                <li key={fact.title} className="home-rule py-6">
+                  <h2 className="home-serif text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.05]">{fact.title}</h2>
+                  <p className="mt-2 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{fact.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </PageSection>
 
