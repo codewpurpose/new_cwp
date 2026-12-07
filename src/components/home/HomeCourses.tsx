@@ -39,8 +39,11 @@ export function HomeCourses() {
               <DecodeLabel text="01 / Courses" />
             </p>
             <h2 id="courses-title" className="home-serif mt-4 text-[clamp(2rem,4vw,3.25rem)] leading-[1.04]">
-              Two courses to <em>start with</em>
+              Pick a place <em>to start</em>
             </h2>
+            <p className="mt-3 max-w-2xl text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
+              Try Python from the beginning, or learn to build with AI tools.
+            </p>
           </div>
           <Link href={COURSES_HREF} className="home-underline-link">
             Browse all courses
