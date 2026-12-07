@@ -3,6 +3,7 @@ import { CodeBlock, InlineCode } from "@/components/learn/primitives/CodeBlock";
 import { CompareGrid, TakeawayCard } from "@/components/learn/primitives/Cards";
 import { Lead, LessonSection, P, Strong } from "@/components/learn/primitives/LessonSection";
 import { TryIt } from "@/components/python/TryIt";
+import { DISCORD_HREF } from "@/lib/links";
 
 export function WhatIsPythonLesson() {
   return (
@@ -207,6 +208,19 @@ TypeError: unsupported operand type(s) for +: 'int' and 'str'`}
           can answer later — not a reason to avoid the language now.
         </Callout>
       </LessonSection>
+
+      <Callout tone="tip" title="When your code gets stuck">
+        Stuck on an exercise?{" "}
+        <a
+          href={DISCORD_HREF}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold underline underline-offset-2"
+        >
+          Ask in the CodeWithPurpose Discord
+        </a>
+        . Share what you tried and the error you saw, without posting personal information.
+      </Callout>
 
       <TakeawayCard
         items={[
