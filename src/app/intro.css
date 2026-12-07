@@ -1,0 +1,45 @@
+/* First-visit entrance (see components/intro). The boot script in <head> sets
+ * html[data-intro="loading"] before the page paints; IntroGate marks
+ * data-intro-live, moves it to "wipe" and then removes both. If IntroGate never
+ * starts, the boot script removes data-intro itself after INTRO_FALLBACK_MS,
+ * which lifts the cover, the scroll lock and the headline pause together. */
+
+/* A night cover that is up from the very first paint, so the page never
+ * flashes before the loader's own code arrives. */
+.intro-cover {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 89;
+  background: #1e3c2c;
+}
+html[data-intro="loading"] .intro-cover { display: block; }
+
+/* Hold the page still, and hold the headline's rise until the wipe starts. */
+html[data-intro="loading"] { overflow: hidden; }
+html[data-intro="loading"] .home-rise > span { animation-play-state: paused; }
+
+.intro-film {
+  background: #1e3c2c;
+  color: #fcf4e8;
+}
+.intro-plain {
+  background: #fcf4e8;
+  color: #15120c;
+}
+.intro-film .cwp-logo { color: #fcf4e8; }
+.intro-film .cwp-logo-mark { color: #b2ddb5; }
+.intro-film .intro-caption { color: rgb(252 244 232 / 0.6); }
+.intro-film .intro-caption::before { background: #b2ddb5; }
+.intro-counter {
+  display: block;
+  font-family: var(--font-home-serif), Georgia, serif;
+  font-variant-numeric: tabular-nums;
+  line-height: 0.8;
+  letter-spacing: -0.03em;
+}
+.intro-film .intro-counter { color: rgb(252 244 232 / 0.9); }
+
+/* Fade the cover out just before that fallback removes it, unless React is running the intro. */
+html[data-intro="loading"]:not([data-intro-live]) .intro-cover { animation: intro-cover-out 0.4s ease 7s forwards; }
+@keyframes intro-cover-out { to { opacity: 0; visibility: hidden; } }

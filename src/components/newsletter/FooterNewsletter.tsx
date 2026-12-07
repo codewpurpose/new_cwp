@@ -11,6 +11,7 @@ import { useSubscribe } from "@/components/newsletter/useSubscribe";
  * poor sole entry point for a list we actually want people to join. This one is
  * on every page, for everyone, and stays put.
  */
+/** Newsletter sign-up for the night-green footer band; colours are set for that dark background. */
 export function FooterNewsletter() {
   const [email, setEmail] = useState("");
   const { status, message, subscribe } = useSubscribe();
@@ -50,18 +51,18 @@ export function FooterNewsletter() {
               required
               disabled={status === "sending"}
               aria-invalid={status === "error"}
-              className="min-h-11 w-full rounded-full border-[0.5px] border-[var(--home-grey-500)] bg-[var(--home-page)] px-3.5 py-2.5 text-sm text-[var(--home-ink)] placeholder:text-[var(--home-ink-quiet)] focus-visible:outline-2 focus-visible:outline-[var(--home-fern)] md:text-xs"
+              className="min-h-11 w-full rounded-full border-[0.5px] border-[var(--home-grey-500)] bg-[#fcf4e8] px-3.5 py-2.5 text-sm text-[#15120c] placeholder:text-[rgb(21_18_12/0.62)] focus-visible:outline-2 focus-visible:outline-[var(--home-leaf)] md:text-xs"
             />
             <button
               type="submit"
               disabled={status === "sending" || !email.trim()}
-              className="min-h-11 rounded-full bg-[var(--home-moss)] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--home-moss-hover)] disabled:cursor-not-allowed disabled:opacity-50 md:text-xs"
+              className="min-h-11 rounded-full bg-[var(--home-leaf)] px-4 py-2.5 text-sm font-semibold text-[var(--home-night)] transition-colors hover:bg-[#fffbf5] disabled:cursor-not-allowed disabled:opacity-50 md:text-xs"
             >
               {status === "sending" ? "Sending…" : "Subscribe"}
             </button>
           </form>
           {status === "error" && (
-            <p className="mt-2 text-[11px] leading-snug text-[#a13c28]" role="alert">
+            <p className="mt-2 text-[11px] leading-snug text-[#ffb4a3]" role="alert">
               {message}
             </p>
           )}

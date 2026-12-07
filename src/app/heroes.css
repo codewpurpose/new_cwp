@@ -1,0 +1,318 @@
+/* Page heroes: each inner page opens with its own layout (components/heroes). */
+
+.hero-md-mark,
+.hero-crumbs,
+.hero-file-chip,
+.hero-window-tabs,
+.hero-window-lines,
+.hero-mail-bar,
+.hero-mail-fields,
+.hero-toc-title,
+.hero-toc a span,
+.hero-explorer-path,
+.hero-explorer-files,
+.hero-ticket-text,
+.hero-ways a span {
+  font-family: var(--font-home-mono), ui-monospace, monospace;
+}
+.hero-md-mark { font-size: 0.8rem; color: var(--home-forest); }
+
+/* Small shared bits ------------------------------------------------------ */
+.hero-dots { display: inline-flex; gap: 0.3rem; margin-right: 0.75rem; }
+.hero-dots i { width: 0.55rem; height: 0.55rem; border-radius: 9999px; background: var(--home-hairline-strong); }
+.hero-dots i:first-child { background: var(--home-leaf); }
+
+.hero-inset {
+  border-radius: 10px;
+  border: 3px solid var(--home-white);
+  box-shadow: 0 18px 36px -18px rgb(30 60 44 / 0.55);
+}
+.hero-file-chip {
+  border-radius: 9999px;
+  background: rgb(21 18 12 / 0.65);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.72rem;
+  color: var(--home-white);
+  backdrop-filter: blur(6px);
+}
+
+/* About: README window ------------------------------------------------------ */
+.hero-window {
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--home-hairline-strong);
+  background: var(--home-white);
+  box-shadow: 0 24px 50px -32px rgb(30 60 44 / 0.5);
+}
+.hero-window-tabs {
+  display: flex;
+  border-bottom: 1px solid var(--home-hairline-strong);
+  background: var(--home-sand);
+  font-size: 0.75rem;
+}
+.hero-window-tabs > * {
+  display: inline-flex;
+  padding: 0.6rem 1rem;
+  color: var(--home-ink-quiet);
+  border-right: 1px solid var(--home-hairline);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
+}
+.hero-window-tabs > *:hover { color: var(--home-ink); background: rgb(255 255 255 / 0.55); }
+.hero-window-tabs > *:focus-visible { outline: 2px solid var(--home-forest); outline-offset: -2px; }
+.hero-window-tabs .is-active {
+  background: var(--home-white);
+  color: var(--home-ink);
+  box-shadow: inset 0 2px 0 var(--home-forest);
+}
+.hero-window-lines {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 3rem 0.9rem;
+  border-right: 1px solid var(--home-hairline);
+  font-size: 0.7rem;
+  color: rgb(21 18 12 / 0.25);
+  text-align: right;
+  user-select: none;
+}
+@media (min-width: 640px) { .hero-window-lines { display: flex; } }
+/* Opening another file in the About hero: the text slides up into place. */
+.hero-tab-panel.is-active { animation: hero-tab-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes hero-tab-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .hero-tab-panel.is-active { animation: none; } }
+
+/* Contact: new-message window ------------------------------------------------ */
+.hero-mail {
+  border-radius: 14px;
+  border: 1px solid var(--home-hairline-strong);
+  background: var(--home-white);
+  box-shadow: 0 30px 60px -36px rgb(30 60 44 / 0.55);
+}
+.hero-mail-bar {
+  display: flex;
+  align-items: center;
+  border-radius: 14px 14px 0 0;
+  background: var(--home-night);
+  padding: 0.75rem 1rem;
+  font-size: 0.78rem;
+  color: rgb(252 244 232 / 0.75);
+}
+.hero-mail-bar .hero-dots i { background: rgb(252 244 232 / 0.3); }
+.hero-mail-bar .hero-dots i:first-child { background: var(--home-leaf); }
+.hero-mail-fields { font-size: 0.85rem; }
+.hero-mail-fields div {
+  display: flex;
+  gap: 1rem;
+  border-bottom: 1px solid var(--home-hairline);
+  padding: 0.7rem 1.25rem;
+}
+@media (min-width: 640px) { .hero-mail-fields div { padding-inline: 2rem; } }
+@media (min-width: 768px) { .hero-mail-fields div { padding-inline: 3rem; } }
+.hero-mail-fields dt { width: 4.5rem; color: var(--home-ink-quiet); }
+.hero-mail-fields dd { color: var(--home-ink); }
+.hero-stamp {
+  padding: 0.35rem;
+  background: var(--home-leaf);
+  transform: rotate(6deg);
+  box-shadow: 0 10px 24px -12px rgb(30 60 44 / 0.6);
+  /* Perforated edge: a ring of transparent bites round the border. */
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle at 0.35rem 0.35rem, transparent 0.17rem, #000 0.19rem) -0.35rem -0.35rem / 0.7rem 0.7rem;
+  mask:
+    linear-gradient(#000 0 0) content-box,
+    radial-gradient(circle at 0.35rem 0.35rem, transparent 0.17rem, #000 0.19rem) -0.35rem -0.35rem / 0.7rem 0.7rem;
+}
+
+/* AI resources: docs header ---------------------------------------------- */
+.hero-crumbs { display: flex; flex-wrap: wrap; font-size: 0.8rem; color: var(--home-ink-quiet); }
+.hero-crumbs span:last-child { color: var(--home-forest); }
+.hero-crumbs i { margin-inline: 0.5rem; font-style: normal; opacity: 0.5; }
+.hero-toc {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--home-hairline-strong);
+  background: var(--home-white);
+}
+@media (min-width: 1024px) { .hero-toc { position: sticky; top: 6rem; } }
+.hero-toc-title {
+  padding: 0.9rem 1.1rem 0.4rem;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--home-ink-quiet);
+}
+.hero-toc ol { padding: 0 0.5rem 0.6rem; }
+.hero-toc a {
+  display: flex;
+  gap: 0.75rem;
+  border-radius: 8px;
+  padding: 0.55rem 0.6rem;
+  font-size: 0.95rem;
+  color: var(--home-ink);
+  transition: background 0.2s;
+}
+.hero-toc a span { font-size: 0.75rem; padding-top: 0.15rem; color: var(--home-forest); }
+.hero-toc a:hover { background: var(--home-leaf-wash); }
+
+/* Courses: explorer bar ------------------------------------------------------ */
+.hero-explorer {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--home-hairline-strong);
+  background: var(--home-white);
+}
+.hero-explorer-path {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid var(--home-hairline);
+  background: var(--home-sand);
+  padding: 0.65rem 1rem;
+  font-size: 0.8rem;
+  color: var(--home-ink-quiet);
+}
+.hero-explorer-path b { font-weight: 500; color: var(--home-forest); }
+.hero-explorer-files {
+  display: flex;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--home-hairline);
+  font-size: 0.8rem;
+  color: var(--home-ink-soft);
+}
+.hero-explorer-files li { display: flex; gap: 0.5rem; padding: 0.75rem 1.25rem; border-right: 1px solid var(--home-hairline); }
+.hero-explorer-files li span { color: var(--home-forest); }
+
+/* Chapters: globe panel -------------------------------------------------------- */
+.hero-orbit {
+  border-radius: 9999px;
+  background: radial-gradient(circle, var(--home-leaf-wash) 55%, transparent 56%);
+}
+.hero-orbit::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  border: 1px dashed var(--home-forest);
+  opacity: 0.45;
+  animation: hero-spin 60s linear infinite;
+}
+@keyframes hero-spin { to { transform: rotate(1turn); } }
+
+/* Media: film strip --------------------------------------------------------- */
+.hero-reel {
+  overflow: hidden;
+  background: var(--home-night);
+  padding-block: 1.5rem;
+  /* Sprocket holes along both edges. */
+  background-image:
+    radial-gradient(circle, var(--home-page) 0.22rem, transparent 0.24rem),
+    radial-gradient(circle, var(--home-page) 0.22rem, transparent 0.24rem);
+  background-size: 1.4rem 0.75rem;
+  background-repeat: repeat-x;
+  background-position: 0 0.35rem, 0 calc(100% - 0.35rem);
+}
+.hero-reel-track {
+  display: flex;
+  gap: 0.9rem;
+  width: max-content;
+  animation: hero-reel 48s linear infinite;
+}
+.hero-reel:hover .hero-reel-track { animation-play-state: paused; }
+.hero-reel-frame {
+  position: relative;
+  width: 60vw;
+  max-width: 22rem;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 6px;
+}
+/* Moves by one copy's width (half the track) plus half a gap, so the loop has no seam. */
+@keyframes hero-reel { to { transform: translateX(calc(-50% - 0.45rem)); } }
+
+/* Projects: clips inside the headline ------------------------------------------ */
+.hero-inline-title { line-height: 1.02; }
+.hero-pill {
+  position: relative;
+  display: inline-block;
+  width: 1.9em;
+  height: 0.82em;
+  margin-inline: 0.08em;
+  vertical-align: -0.04em;
+  overflow: hidden;
+  border-radius: 9999px;
+  box-shadow: inset 0 0 0 1px var(--home-hairline-strong);
+}
+
+/* Hackathon: night band and ticket ---------------------------------------------- */
+.hero-night {
+  background:
+    radial-gradient(60rem 30rem at 85% 20%, rgb(178 221 181 / 0.14), transparent 60%),
+    var(--home-night);
+}
+.hero-ticket {
+  border-radius: 14px;
+  background: var(--home-white);
+  box-shadow: 0 30px 60px -30px rgb(0 0 0 / 0.6);
+  transform: rotate(-2deg);
+}
+.hero-ticket-stub {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-top: 2px dashed rgb(21 18 12 / 0.2);
+}
+/* Notches where the stub tears off. */
+.hero-ticket-stub::before,
+.hero-ticket-stub::after {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  border-radius: 9999px;
+  background: var(--home-night);
+}
+.hero-ticket-stub::before { left: -0.65rem; }
+.hero-ticket-stub::after { right: -0.65rem; }
+.hero-ticket-text { display: flex; flex-direction: column; gap: 0.15rem; font-size: 0.75rem; color: #6b6255; text-transform: uppercase; letter-spacing: 0.08em; }
+.hero-ticket-text b { font-size: 1.05rem; font-weight: 600; color: #1e3c2c; }
+
+/* Impact: giant figure ------------------------------------------------------------ */
+.hero-figure {
+  font-size: clamp(7rem, 26vw, 22rem);
+  font-style: italic;
+  line-height: 0.8;
+  letter-spacing: -0.05em;
+  color: var(--home-forest);
+}
+.hero-figure-photo { border: 4px solid var(--home-page); }
+
+/* Join: stacked title and ways in -------------------------------------------------- */
+.hero-stack {
+  font-size: clamp(2.6rem, 8.5vw, 7.5rem);
+  line-height: 0.9;
+}
+.hero-ways ol { border-top: 1px solid var(--home-hairline-strong); }
+.hero-ways a {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  border-bottom: 1px solid var(--home-hairline-strong);
+  padding: 1.1rem 0.25rem;
+  font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+  color: var(--home-ink);
+  transition: padding 0.3s var(--home-ease-out), color 0.2s;
+}
+.hero-ways a span { font-size: 0.8rem; color: var(--home-forest); }
+.hero-ways a i { margin-left: auto; font-style: normal; color: var(--home-forest); }
+.hero-ways a:hover { padding-left: 0.9rem; color: var(--home-forest); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reel-track,
+  .hero-orbit::before { animation: none; }
+  .hero-ways a { transition: none; }
+}

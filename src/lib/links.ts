@@ -35,6 +35,8 @@ export const CHAPTER_APPLICATION_HREF = "https://docs.google.com/forms/d/e/1FAIp
 export const JOIN_HREF = "/join/";
 /** The first CWP hackathon. Date not picked yet, so the page never shows one. */
 export const HACKATHON_HREF = "/hackathon/";
+/** The events site, where the hackathon (and later events) are announced. */
+export const EVENTS_HREF = "https://events.codewithpurpose.org/";
 /**
  * Impact and the blog are one page. `/blog` 308s here (next.config.ts); only
  * the individual posts still live under /blog/<slug>.
@@ -127,6 +129,8 @@ export const SUBSTACK_EMBED_SRC = "https://codewithpurpose.substack.com/embed";
 
 export const NAV_LINKS = [
   { label: "Courses", href: COURSES_HREF },
+  // Events then Hackathon lead the More menu, which keeps this order.
+  { label: "Events", href: EVENTS_HREF },
   { label: "Hackathon", href: HACKATHON_HREF },
   { label: "Projects", href: PROJECTS_HREF },
   { label: "Media", href: MEDIA_HREF },
