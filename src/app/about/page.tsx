@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { DecodeLabel } from "@/components/Fx";
+import Image from "next/image";
 import Link from "next/link";
 import { PageSection, PhotoGrid } from "@/components/PageHero";
 import { ReadmeHero } from "@/components/heroes/DocHeroes";
+import { HeroActions, HeroLead } from "@/components/heroes/HeroBits";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
 import { TeamCard, type TeamMember } from "@/components/TeamCard";
@@ -159,6 +161,15 @@ const teamMembers: TeamMember[] = [
     bio: "Hey everyone! My name is Aadi Naik. I'm an instructor for Code With Purpose that focuses on med courses. I've been with Code With Purpose for around 6 months and it's definitely taught me many things, such as responsibility and time management. I'm deeply interested in the human body, and I wanted to become an instructor so that I could educate people on it.",
   },
   {
+    name: "Hannah Mauro",
+    role: "Social Media & Design",
+    country: UNITED_STATES,
+    photo: images.team.hannah,
+    photoClass: "object-[50%_8%]",
+    instagram: "https://www.instagram.com/hannah_gm.9045/",
+    bio: "Hi! I assist with media at Code With Purpose. I'm a student researcher interested in neuroscience and abnormal/forensic psychiatry, and have worked with professors from BU and Harvard on research into Parkinson's Disease as well as behavioral economics and neuroscience more broadly. In the future I hope to pursue a career in forensic psychiatry. In my free time I enjoy hanging out with my friends, family, and dogs, playing the violin and guitar, playing volleyball, and dancing.",
+  },
+  {
     name: "Vibhav P",
     role: "Lead Developer",
     country: UNITED_STATES,
@@ -227,6 +238,79 @@ const teamMembers: TeamMember[] = [
 },
 ];
 
+const PANEL_TITLE = "home-title text-[clamp(1.9rem,4.6vw,3.9rem)] leading-[0.95] [overflow-wrap:anywhere]";
+const team = [...founders, ...teamMembers];
+const AVATARS_SHOWN = 6;
+
+/** mission.md in the About hero: only facts the page already states below. */
+const missionFile = {
+  label: "mission.md",
+  panel: (
+    <>
+      <p aria-hidden="true" className="hero-md-mark mb-4"># mission</p>
+      <h2 className={PANEL_TITLE}>
+        Make tech education <em>free</em>, everywhere
+      </h2>
+      <HeroLead>
+        Free courses and workshops for students in 150+ countries, recognised by
+        the U.S. House of Representatives.
+      </HeroLead>
+      <HeroActions>
+        <a href="#mission" className="home-btn home-btn-fill">
+          Read the letter <span aria-hidden="true">↓</span>
+        </a>
+        <Link href={DONATE_HREF} className="home-btn home-btn-outline">
+          Support our mission
+        </Link>
+      </HeroActions>
+    </>
+  ),
+};
+
+/** team.md in the About hero: the roster count and a few faces, linking down to the cards. */
+const teamFile = {
+  label: "team.md",
+  panel: (
+    <>
+      <p aria-hidden="true" className="hero-md-mark mb-4"># team</p>
+      <h2 className={PANEL_TITLE}>
+        Made by students, <em>for students</em>
+      </h2>
+      <HeroLead>
+        Shreyan, Samanyu, Bruhatt, and {team.length - founders.length} more
+        volunteers around the world.
+      </HeroLead>
+      <ul aria-label="Some of the team" className="mt-6 flex">
+        {team
+          .filter((member) => member.photo)
+          .slice(0, AVATARS_SHOWN)
+          .map((member) => (
+            <li
+              key={member.name}
+              className="relative -ml-2 size-11 overflow-hidden rounded-full border-2 border-[var(--home-white)] bg-[var(--home-sand)] first:ml-0"
+            >
+              <Image
+                src={member.photo ?? ""}
+                alt={member.name}
+                fill
+                sizes="44px"
+                className={`object-cover ${member.photoClass ?? ""}`}
+              />
+            </li>
+          ))}
+      </ul>
+      <HeroActions>
+        <a href="#team" className="home-btn home-btn-fill">
+          Meet the team <span aria-hidden="true">↓</span>
+        </a>
+        <Link href={JOIN_HREF} className="home-btn home-btn-outline">
+          Join Us
+        </Link>
+      </HeroActions>
+    </>
+  ),
+};
+
 export default function AboutPage() {
   return (
     <PageShell>
@@ -237,6 +321,7 @@ export default function AboutPage() {
         description="We are students who teach coding for free. We write lessons and run workshops for people learning to program for the first time."
         image={images.volunteerHelp}
         imageAlt="Volunteer helping a student at their laptop"
+        files={[missionFile, teamFile]}
       >
         <Link href={COURSES_HREF} className="home-btn home-btn-fill">
           Free Courses
@@ -246,7 +331,7 @@ export default function AboutPage() {
         </Link>
       </ReadmeHero>
 
-      <PageSection id="mission">
+      <PageSection id="mission" className="scroll-mt-12">
         <div className="grid gap-10 lg:grid-cols-2 lg:items-center">
           <Reveal>
             <p className="home-label mb-4">
@@ -292,7 +377,7 @@ export default function AboutPage() {
         </div>
       </PageSection>
 
-      <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
+      <PageSection id="team" className="scroll-mt-12 border-t-[0.5px] border-[var(--home-hairline)]">
         <p className="home-label mb-4">
           <DecodeLabel text="02 / Team" />
         </p>

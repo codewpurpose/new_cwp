@@ -50,12 +50,17 @@
   background: var(--home-sand);
   font-size: 0.75rem;
 }
-.hero-window-tabs span {
+.hero-window-tabs > * {
   display: inline-flex;
   padding: 0.6rem 1rem;
   color: var(--home-ink-quiet);
   border-right: 1px solid var(--home-hairline);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s;
 }
+.hero-window-tabs > *:hover { color: var(--home-ink); background: rgb(255 255 255 / 0.55); }
+.hero-window-tabs > *:focus-visible { outline: 2px solid var(--home-forest); outline-offset: -2px; }
 .hero-window-tabs .is-active {
   background: var(--home-white);
   color: var(--home-ink);
@@ -73,6 +78,10 @@
   user-select: none;
 }
 @media (min-width: 640px) { .hero-window-lines { display: flex; } }
+/* Opening another file in the About hero: the text slides up into place. */
+.hero-tab-panel.is-active { animation: hero-tab-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+@keyframes hero-tab-in { from { opacity: 0; transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .hero-tab-panel.is-active { animation: none; } }
 
 /* Contact: new-message window ------------------------------------------------ */
 .hero-mail {

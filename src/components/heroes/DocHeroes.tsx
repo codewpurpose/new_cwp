@@ -3,6 +3,7 @@ import Image from "next/image";
 import { HeroTitle } from "@/components/PageHero";
 import { Render, type RenderName } from "@/components/home/Render";
 import { HERO_LEFT_TITLE, HeroActions, HeroLabel, HeroLead } from "@/components/heroes/HeroBits";
+import { ReadmeTabs, type ReadmeTab } from "@/components/heroes/ReadmeTabs";
 
 /** Heroes styled after documents and windows: a README, an email, a docs page, a file explorer. */
 
@@ -16,6 +17,7 @@ export function ReadmeHero({
   image,
   imageAlt,
   render,
+  files = [],
   children,
 }: {
   readonly title: string;
@@ -24,30 +26,38 @@ export function ReadmeHero({
   readonly image: string;
   readonly imageAlt: string;
   readonly render: RenderName;
+  /** More files to open beside README.md, as clickable tabs. */
+  readonly files?: readonly ReadmeTab[];
   readonly children?: ReactNode;
 }) {
   return (
     <section className="px-5 pt-8 pb-12 md:px-10 md:pt-14 md:pb-20">
       <div className="mx-auto grid w-full max-w-[85rem] gap-5 lg:grid-cols-[1.4fr_1fr]">
         <div className="hero-window home-tile">
-          <div aria-hidden="true" className="hero-window-tabs">
-            <span className="is-active">README.md</span>
-            <span>mission.md</span>
-            <span className="hidden sm:inline-flex">team.md</span>
-          </div>
-          <div className="flex">
-            <ol aria-hidden="true" className="hero-window-lines">
-              {Array.from({ length: README_LINES }, (_, index) => (
-                <li key={index}>{index + 1}</li>
-              ))}
-            </ol>
-            <div className="min-w-0 flex-1 px-4 py-7 sm:px-6 md:px-10 md:py-12">
-              <p aria-hidden="true" className="hero-md-mark mb-4"># about-us</p>
-              <HeroTitle title={title} accent={accent} className={`${HERO_LEFT_TITLE} max-w-[14ch]`} />
-              <HeroLead>{description}</HeroLead>
-              <HeroActions>{children}</HeroActions>
-            </div>
-          </div>
+          <ReadmeTabs
+            panelClassName="px-4 py-7 sm:px-6 md:px-10 md:py-12"
+            gutter={
+              <ol aria-hidden="true" className="hero-window-lines">
+                {Array.from({ length: README_LINES }, (_, index) => (
+                  <li key={index}>{index + 1}</li>
+                ))}
+              </ol>
+            }
+            tabs={[
+              {
+                label: "README.md",
+                panel: (
+                  <>
+                    <p aria-hidden="true" className="hero-md-mark mb-4"># about-us</p>
+                    <HeroTitle title={title} accent={accent} className={`${HERO_LEFT_TITLE} max-w-[14ch]`} />
+                    <HeroLead>{description}</HeroLead>
+                    <HeroActions>{children}</HeroActions>
+                  </>
+                ),
+              },
+              ...files,
+            ]}
+          />
         </div>
         <figure className="home-tile relative min-h-[18rem] overflow-hidden rounded-[10px] [--tile:1]">
           <Image src={image} alt={imageAlt} fill priority sizes="(max-width: 1023px) 92vw, 36vw" className="object-cover" />

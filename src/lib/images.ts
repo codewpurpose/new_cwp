@@ -25,6 +25,7 @@ export const images = {
     aadi: "/team-aadi.webp",
     prithvi: "/team-prithvi.jpg",
     sanjay: "/team-sanjay.jpg",
+    hannah: "/team-hannah.jpeg",
     vetri: "/team-vetri.png",
     nehha: "/Nehha-team.jpeg",
     manit: "/manit.jpg",
