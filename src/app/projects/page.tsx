@@ -48,10 +48,10 @@ export default function ProjectsPage() {
     <PageShell>
       <InlineHero
         label="Projects"
-        title="Build something real, one small step at a time"
+        title="Make something with code"
         headline={
           <>
-            Build <HeroPill name="braces" /> <em>something real</em>, one small step <HeroPill name="desk" /> at a time
+            Make <HeroPill name="braces" /> <em>something</em> with code <HeroPill name="desk" />
           </>
         }
         description="Guided projects for when you've learned a little and want to make something with it. Everything runs free in your browser, with nothing to install."

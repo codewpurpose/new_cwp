@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 const roles = [
   {
     title: "Teach a course",
-    body: "Lead workshops, record lessons, or mentor students through our Python and Vibecoding curricula. No teaching experience required, just a real desire to help others learn.",
+    body: "Lead workshops, record lessons, or mentor students through our Python and Vibecoding courses. You don't need teaching experience.",
   },
   {
     title: "Run a workshop",
@@ -55,7 +55,7 @@ const roles = [
   },
   {
     title: "Build with us",
-    body: "Contribute to our website, curriculum, outreach, or operations. Coding, design, writing, organising: whatever your skill, there's room for you here.",
+    body: "Help with the website, lessons, outreach, or operations. Tell us what you enjoy doing.",
   },
 ];
 

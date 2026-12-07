@@ -1,7 +1,7 @@
 "use client";
 
 import { Accordion } from "@base-ui/react/accordion";
-import { DecodeLabel, Shine } from "@/components/Fx";
+import { DecodeLabel } from "@/components/Fx";
 import { CONTACT_HREF } from "@/lib/links";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqJsonLd } from "@/lib/seo";
@@ -40,7 +40,7 @@ const faqs: Faq[] = [
   {
     question: "How is CodeWithPurpose recognised?",
     answer:
-      "We're recognised by the U.S. House of Representatives for tremendous leadership and service to our community. Representative Mark DeSaulnier formally recognised our work in March 2026.",
+      "Representative Mark DeSaulnier of the U.S. House of Representatives recognised our work in March 2026.",
   },
 ];
 
@@ -103,19 +103,6 @@ export function FaqSection({ label = "06 / Questions" }: { label?: string }) {
           <Accordion.Root multiple className="mx-auto mt-10 flex max-w-[51rem] flex-col border-b border-dashed border-[var(--home-hairline-strong)]">
             {faqs.map((faq) => <FaqItem key={faq.question} faq={faq} />)}
           </Accordion.Root>
-          <div className="mx-auto mt-12 max-w-[51rem] rounded-xl bg-[var(--home-sand)] px-5 py-8 sm:px-8 md:px-12 md:py-12">
-            <p className="home-label">
-              <Shine text="Why we keep it free" />
-            </p>
-            <blockquote className="home-serif mt-5 text-xl leading-[1.4] md:text-[1.6rem]">
-              &ldquo;Every dollar helps us build a more inclusive future where code
-              is a tool for good. Whether it&apos;s $5 or $500, you&apos;re helping a
-              student start learning today.&rdquo;
-            </blockquote>
-            <p className="mt-4 text-sm text-[var(--home-ink-quiet)]">
-              Shreyan, Samanyu &amp; Bruhatt
-            </p>
-          </div>
         </div>
       </section>
     </div>

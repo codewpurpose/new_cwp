@@ -57,8 +57,7 @@ export default async function MediaPage() {
             </p>
             <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">The <em>collection</em></h2>
             <p className="mt-2 max-w-2xl text-[var(--home-ink-soft)]">
-              Start with a lesson, stay for a student story, or see what we&apos;re
-              building next.
+              Browse lessons, student stories, and workshop videos.
             </p>
           </div>
           <p className="text-sm text-[var(--home-ink-quiet)]">

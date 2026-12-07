@@ -4,19 +4,17 @@ import Link from "next/link";
 import { HeroTitle, PageSection } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
-import ScrollReveal from "@/components/reactbits/ScrollReveal";
-import { images } from "@/lib/images";
 import { CONTACT_HREF, COURSES_HREF, HCB_DONATE_EMBED_SRC } from "@/lib/links";
 
 export const metadata: Metadata = {
   title: "Donate",
   description:
-    "Support CodeWithPurpose. Every dollar helps a student start learning to code.",
+    "Support free coding courses and workshops from CodeWithPurpose.",
   alternates: { canonical: "/donate/" },
   openGraph: {
     title: "Donate | CodeWithPurpose",
     description:
-      "Support CodeWithPurpose. Every dollar helps a student start learning to code.",
+      "Support free coding courses and workshops from CodeWithPurpose.",
     url: "/donate/",
     type: "website",
   },
@@ -24,26 +22,22 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Donate | CodeWithPurpose",
     description:
-      "Support CodeWithPurpose. Every dollar helps a student start learning to code.",
+      "Support free coding courses and workshops from CodeWithPurpose.",
   },
 };
 
 const impactAreas = [
   {
     title: "Free courses",
-    body: "Keep Python, Vibecoding, and future courses free for every student worldwide.",
+    body: "Support free lessons in Python, web development, and other subjects.",
   },
   {
     title: "Workshops & outreach",
-    body: "Fund in-person workshops in underserved communities across 150+ countries.",
+    body: "Support coding workshops and help more students hear about them.",
   },
   {
     title: "Curriculum development",
-    body: "Build new lessons, translate content into 30+ languages, and improve our platform.",
-  },
-  {
-    title: "Student scholarships",
-    body: "Provide laptops, internet access, and materials to students who need them most.",
+    body: "Help the team create lessons and maintain the learning platform.",
   },
 ];
 
@@ -57,18 +51,12 @@ export default function DonatePage() {
             <p className="home-label mb-5">Donate</p>
             <HeroTitle title="Help a student start learning today" accent="start learning" />
             <p className="mt-5 max-w-xl text-lg leading-[1.5] text-[var(--home-ink-soft)]">
-              Every dollar helps us build a more inclusive future where code is a
-              tool for good. CodeWithPurpose is fiscally sponsored by Hack Club,
-              so donations are tax-deductible and go straight to keeping coding
-              education free.
+              Donations help us keep our courses and workshops free.
+              CodeWithPurpose is fiscally sponsored by Hack Club.
             </p>
             <p className="mt-4 max-w-xl text-[15px] leading-[1.6] text-[var(--home-ink-soft)]">
-              {/* A marker-pen highlight that sweeps in as it scrolls into view
-                  (CSS scroll-driven, see the pages block in globals.css). It
-                  is fully drawn by default, so nothing depends on it running. */}
-              Pick any amount.{" "}
-              <mark className="pages-highlight">Five dollars</mark> covers a
-              student&apos;s first lesson.
+              Choose an amount in the form. Questions about supporting our work?
+              We&apos;d be glad to hear from you.
             </p>
             <div className="mt-8">
               <Link href={CONTACT_HREF} className="home-btn home-btn-outline">
@@ -105,15 +93,13 @@ export default function DonatePage() {
       </section>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
-        <div className="grid gap-4 md:grid-cols-2">
+        <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">What your support helps fund</h2>
+        <div className="mt-6 divide-y divide-[var(--home-hairline)] border-y border-[var(--home-hairline)]">
           {impactAreas.map((area, index) => (
             <Reveal key={area.title} delay={index * 0.06} className="h-full">
-              <div
-
-                className="home-card home-lift h-full rounded-xl p-6 md:p-8"
-              >
-                <h2 className="text-xl">{area.title}</h2>
-                <p className="mt-3 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">
+              <div className="grid gap-2 py-6 md:grid-cols-[1fr_2fr] md:gap-8">
+                <h3 className="text-xl">{area.title}</h3>
+                <p className="max-w-2xl text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">
                   {area.body}
                 </p>
               </div>
@@ -125,44 +111,19 @@ export default function DonatePage() {
       <PageSection className="home-dark border-t-[0.5px] border-[var(--home-hairline)]">
         <div className="mx-auto max-w-3xl text-center text-[#dbefdb]">
           <p className="home-label mb-4">
-            <DecodeLabel text="From the team" />
+            <DecodeLabel text="Courses" />
           </p>
           <h2 className="home-serif text-[1.75rem] text-[#f9f9f9] md:text-[2.5rem]">
-            A Note From <em>Our Team</em>
+            See what students are <em>learning</em>
           </h2>
-          <blockquote className="mt-6 text-lg leading-[1.6] md:text-xl">
-            <ScrollReveal text="“Every dollar helps us build a more inclusive future where code is a tool for good. Whether it’s $5 or $500, you’re helping a student start learning today.”" />
-          </blockquote>
-          <div className="mt-8 flex items-center justify-center gap-4">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={images.team.shreyan}
-              alt="Shreyan"
-              className="h-14 w-14 rounded-full object-cover"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={images.team.samanyu}
-              alt="Samanyu"
-              className="h-14 w-14 rounded-full object-cover"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={images.team.bhim}
-              alt="Bhim"
-              className="h-14 w-14 rounded-full object-cover"
-            />
-          </div>
-          <p className="mt-4 text-sm opacity-80">Shreyan, Samanyu &amp; Bruhatt</p>
-          <p className="mt-6 text-sm opacity-70">
-            CodeWithPurpose is a nonprofit fiscally sponsored by Hack Club.
-            Free education for every student, everywhere.
+          <p className="mt-4 text-base leading-[1.6]">
+            Browse the courses your support helps keep free.
           </p>
           <Link
             href={COURSES_HREF}
             className="home-btn home-btn-fill mt-8 !border-[#dbefdb] !bg-[#dbefdb] !text-[#1e3c2c]"
           >
-            See What We Teach
+            Browse courses
           </Link>
         </div>
       </PageSection>
