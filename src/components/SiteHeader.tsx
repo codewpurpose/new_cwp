@@ -14,7 +14,7 @@ const PRIMARY_NAV_LINKS = NAV_LINKS.filter(({ label }) =>
   ["Courses", "About Us", "Stories", "Join Us", "Chapters"].includes(label),
 );
 const MORE_NAV_LINKS = NAV_LINKS.filter(({ label }) =>
-  ["Hackathon", "Projects", "Code Playground", "AI Resources", "Media", "Contact"].includes(label),
+  ["Events", "Hackathon", "Projects", "Code Playground", "AI Resources", "Media", "Contact"].includes(label),
 );
 
 function LogInButton({ onNavigate }: { onNavigate?: () => void }) {

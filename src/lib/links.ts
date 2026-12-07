@@ -129,6 +129,8 @@ export const SUBSTACK_EMBED_SRC = "https://codewithpurpose.substack.com/embed";
 
 export const NAV_LINKS = [
   { label: "Courses", href: COURSES_HREF },
+  // Events then Hackathon lead the More menu, which keeps this order.
+  { label: "Events", href: EVENTS_HREF },
   { label: "Hackathon", href: HACKATHON_HREF },
   { label: "Projects", href: PROJECTS_HREF },
   { label: "Media", href: MEDIA_HREF },
