@@ -20,20 +20,20 @@ export type RenderName =
 
 /** Short descriptions, for the few places a render carries meaning rather than decoration. */
 export const RENDER_ALT: Record<RenderName, string> = {
-  desk: "A 3D laptop on a desk, its screen showing lines of code",
-  braces: "Giant green curly braces with a text cursor between them",
-  hello: "Toy blocks spelling HELLO with an exclamation mark on top",
-  workshop: "Rows of desks with laptops facing a big screen showing the CWP heart",
-  logo: "The CodeWithPurpose heart mark built from green blocks on a pedestal",
-  enter: "A giant green enter key among smaller keys",
-  globe: "A green globe on a stand with small map pins",
-  letter: "A letter in an envelope closed with a green heart seal",
-  network: "A small neural network of glowing nodes and links",
-  coins: "Stacks of coins growing taller under a rising arrow",
-  heart: "A heart made of green blocks with a pulse line across it",
-  platforms: "Floating blocks forming a path to a flag, with a small game piece",
-  branch: "A line of commits with a branch that splits off and merges back",
-  camera: "A webcam next to a detection box drawn around a ball",
+  desk: "An aluminium laptop showing lines of code on an oak desk, beside a mug and a potted plant",
+  braces: "Brass curly braces with a green text cursor standing between them",
+  hello: "Wooden type blocks set in two lines, spelling HELLO!",
+  workshop: "Rows of oak desks with laptops facing a big screen showing the CWP heart",
+  logo: "The CodeWithPurpose <♡> mark as a brass wire sculpture on a walnut plinth",
+  enter: "A green enter key among cream keycaps on a keyboard",
+  globe: "A printed desk globe turning on a brass and walnut stand",
+  letter: "A letter tucked in a paper envelope with a green wax heart seal",
+  network: "A small neural network built as a sculpture: ceramic nodes joined by brass wires on a walnut base",
+  coins: "Stacks of brass coins growing taller under a rising brass arrow",
+  heart: "A bedside heart monitor sweeping a green pulse line, beside a ceramic heart",
+  platforms: "A wooden game board where a pawn steps round a ring of tiles circling a flag",
+  branch: "Brass and green pins on a walnut board, threaded into a main line with a branch that splits off and merges back",
+  camera: "A webcam on a tripod tracking a wooden ball inside a detection box",
 };
 
 /** Fills its (positioned, sized) parent. Decorative unless given `isMeaningful`. Each also plays as a

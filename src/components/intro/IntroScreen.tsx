@@ -46,8 +46,8 @@ function Film({ onStart, onFail }: { onStart: () => void; onFail: () => void }) 
 }
 
 /**
- * The loader: blocks fly in out of the dark and snap into the CWP mark, then burst past the
- * camera, with a 0-100 counter; then the screen is swept off on a slant with a forest panel
+ * The loader: three wooden type blocks rise out of the dark as the CWP mark, < ♥ >, then drop
+ * away as the camera pushes in, with a 0-100 counter; then the screen is swept off on a slant with a forest panel
  * behind. Without WebGL it is a plain cream screen with the counter. Decorative: the page
  * underneath is already in the DOM for screen readers.
  */
