@@ -6,6 +6,7 @@ import { UserButton, useUser } from "@clerk/nextjs";
 import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { CwpLogo } from "@/components/icons";
+import { SocialIcons, SocialPills } from "@/components/SocialLinks";
 import { isClerkConfigured } from "@/lib/clerk";
 import { DONATE_HREF, HOME_HREF, LOGIN_HREF, NAV_LINKS } from "@/lib/links";
 
@@ -76,6 +77,10 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       <div className="mt-2 flex justify-center">
         <AuthAction onNavigate={onClose} />
       </div>
+      <p className="mt-4 px-3 text-center font-[family-name:var(--font-home-mono)] text-xs uppercase tracking-wide text-[var(--home-ink-quiet)]">
+        Follow along
+      </p>
+      <SocialPills className="mt-2 justify-center px-2 pb-2" />
     </motion.nav>
   );
 }
@@ -139,6 +144,7 @@ export function SiteHeader() {
           </details>
         </nav>
         <div className="flex shrink-0 items-center gap-2 min-[1200px]:col-start-3 min-[1200px]:justify-self-end">
+          <SocialIcons only={["Discord", "Instagram", "X"]} className="hidden sm:flex" />
           <div className="hidden min-[1200px]:block">
             <AuthAction />
           </div>
