@@ -15,6 +15,7 @@ import "./globals.css";
 import "./events-look.css";
 import "./home-3d.css";
 import "./heroes.css";
+import "./koda.css";
 import "./intro.css";
 
 const SITE_NAME = "CodeWithPurpose";

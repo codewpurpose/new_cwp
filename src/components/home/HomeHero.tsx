@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Magnetic } from "@/components/Fx";
 import { Render } from "@/components/home/Render";
 import { PythonDemo } from "@/components/home/PythonDemo";
+import { KodaPeek } from "@/components/koda/KodaPeek";
 import { COURSES_HREF, LEARN_PYTHON_HREF } from "@/lib/links";
 import { STATS, formatStat } from "@/lib/stats";
 
@@ -40,14 +41,15 @@ export function HomeHero({ lessonCount }: { readonly lessonCount: number }) {
           <Facts facts={facts} className="mt-5 hidden lg:flex" />
         </div>
 
-        <div className="relative">
-          <div aria-hidden="true" className="home-tile absolute -right-3 -top-8 hidden aspect-square w-28 overflow-hidden rounded-[10px] sm:block lg:-right-10 lg:-top-12 lg:w-36 [--tile:2]">
-            <Render name="desk" sizes="9rem" isPriority />
-          </div>
+        <div className="relative mt-16 lg:mt-24">
+          {/* Koda peeks over the top of the program, tucked behind it. */}
+          <KodaPeek clip="wave" isEager isRising={false} drift={24} className="right-1 lg:right-4 lg:[--koda-tuck:4.25rem] lg:[--koda-w:11rem]">
+            <p className="koda-peek-bubble">Hi, I&apos;m Koda! Change line 1, then press Run.</p>
+          </KodaPeek>
           <div aria-hidden="true" className="home-tile absolute -bottom-10 -left-8 hidden aspect-[4/5] w-24 overflow-hidden rounded-[10px] lg:block [--tile:3]">
             <Render name="hello" sizes="6rem" />
           </div>
-          <div className="relative">
+          <div className="relative z-[1]">
             <PythonDemo />
           </div>
         </div>
