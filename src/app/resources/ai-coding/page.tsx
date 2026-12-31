@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import type { ReactNode } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Check, Code2, Globe, MessageCircle, X } from "lucide-react";
-import { PageHero, PageSection } from "@/components/PageHero";
+import { PageSection } from "@/components/PageHero";
+import { DocsHero } from "@/components/heroes/DocHeroes";
 import { PageShell } from "@/components/PageShell";
 import { PromptBuilder } from "@/components/resources/PromptBuilder";
 import {
@@ -69,10 +71,23 @@ function ExternalLink({ href, children, className = "" }: { href: string; childr
   );
 }
 
+/** The sections listed in the hero's "on this page" panel, named as their headings are. */
+const CONTENTS = [
+  { href: "#start", label: "Start here" },
+  { href: "#prompt-builder", label: "Prompt builder" },
+  { href: "#tools", label: "Tools" },
+  { href: "#safety", label: "Stay safe" },
+  { href: "#glossary", label: "Glossary" },
+] as const;
+
 export default function AiCodingResourcesPage() {
   return (
     <PageShell>
-      <PageHero
+      <DocsHero
+        renders={["enter", "network"]}
+        crumbs={["resources", "ai-coding"]}
+        contents={CONTENTS}
+        accent="with AI"
         title="Learn to code with AI, the right way"
         description="AI can explain errors, give hints and review your work. Used well, it helps you learn faster. This page shows you how."
       >
@@ -82,7 +97,7 @@ export default function AiCodingResourcesPage() {
         <a href="#prompt-builder" className="home-btn home-btn-outline">
           Build a prompt
         </a>
-      </PageHero>
+      </DocsHero>
 
       {/* Start here */}
       <PageSection id="start" className="scroll-mt-24">
@@ -251,8 +266,11 @@ export default function AiCodingResourcesPage() {
       {/* Next steps */}
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
         <div className="rounded-[24px] bg-[var(--home-pistachio)] px-6 py-10 text-center md:px-10 md:py-14">
+          <p className="home-label mb-4">
+            <DecodeLabel text="Next step" />
+          </p>
           <h2 className="home-serif mx-auto max-w-2xl text-[1.75rem] leading-[1.1] text-balance md:text-[2.25rem]">
-            Ready to build something?
+            Ready to build <em>something?</em>
           </h2>
           <p className="mx-auto mt-3 max-w-lg text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
             Our free Vibe Coding course walks you through building real projects with AI, one step at a time.

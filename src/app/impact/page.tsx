@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import Link from "next/link";
-import { PageHero, PageSection, PhotoGrid } from "@/components/PageHero";
+import { PageSection, PhotoGrid } from "@/components/PageHero";
+import { FigureHero } from "@/components/heroes/BoldHeroes";
 import { PageShell } from "@/components/PageShell";
 import { Reveal } from "@/components/Reveal";
-import CountUp from "@/components/reactbits/CountUp";
 import GlareHover from "@/components/reactbits/GlareHover";
 import Magnet from "@/components/reactbits/Magnet";
-import { IMPACT_STATS } from "@/lib/stats";
+import { BigStats } from "@/components/home/BigStats";
 import { TopicCover } from "@/components/TopicCover";
 import { images } from "@/lib/images";
 import { posts } from "@/lib/posts";
@@ -44,7 +45,11 @@ export const metadata: Metadata = {
 export default function ImpactPage() {
   return (
     <PageShell>
-      <PageHero
+      <FigureHero
+        render="heart"
+        figure="150+"
+        accent="150+ countries"
+        label="Stories"
         title="Students in 150+ countries"
         description="Students use CodeWithPurpose from San Francisco, Lagos, Bangalore, São Paulo, and many other places. The courses are free."
         image={images.heroStudent}
@@ -53,37 +58,18 @@ export default function ImpactPage() {
         <Link href={DONATE_HREF} className="home-btn home-btn-fill">
           Support Our Mission
         </Link>
-      </PageHero>
+      </FigureHero>
 
-      <PageSection>
-        {/* 2 → 3 → 5 so phones never stretch five cards across, and the lone
-            fifth card below sm is centred rather than left-aligned as an orphan. */}
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5 md:gap-4">
-          {IMPACT_STATS.map((stat, index) => (
-            <Reveal
-              key={stat.label}
-              delay={index * 0.07}
-              className="h-full max-sm:last:col-span-2 max-sm:last:w-full max-sm:last:max-w-[calc(50%-0.375rem)] max-sm:last:justify-self-center"
-            >
-              <div
-
-                className="home-card home-lift h-full rounded-xl px-3 py-6 text-center sm:px-4 sm:py-8 md:px-6"
-              >
-                <p className="home-serif text-[1.75rem] leading-none text-[#3e7f5c] sm:text-[2rem] md:text-[2.75rem]">
-                  <CountUp to={stat.to} suffix={stat.suffix} />
-                </p>
-                <p className="mt-2 text-[13px] leading-snug text-[var(--home-ink-soft)] sm:mt-3 sm:text-sm">
-                  {stat.label}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </PageSection>
+      <section aria-label="Our impact in numbers" className="pb-12 md:pb-20">
+        <BigStats />
+      </section>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
+        <p className="home-label mb-4">
+          <DecodeLabel text="01 / In person" />
+        </p>
         <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
-          In classrooms and workshops
+          In classrooms and <em>workshops</em>
         </h2>
         <p className="mt-3 max-w-2xl text-[var(--home-ink-soft)]">
           Students learn with volunteers at classrooms, workshops, and community
@@ -126,7 +112,7 @@ export default function ImpactPage() {
               Congressional Recognition · 2026
             </p>
             <h2 className="home-serif mt-4 text-[1.75rem] md:text-[2.25rem]">
-              Recognised by Congress
+              Recognised by <em>Congress</em>
             </h2>
             <p className="mt-4 text-[var(--home-ink-soft)]">
               Representative Mark DeSaulnier of the U.S. House of Representatives
@@ -148,8 +134,11 @@ export default function ImpactPage() {
       </PageSection>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
+        <p className="home-label mb-4">
+          <DecodeLabel text="02 / Stories" />
+        </p>
         <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
-          Stories from students and volunteers
+          Stories from <em>students and volunteers</em>
         </h2>
         <p className="mt-3 max-w-2xl text-[var(--home-ink-soft)]">
           Updates about our courses, students, and volunteers.
@@ -188,8 +177,11 @@ export default function ImpactPage() {
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)] bg-[var(--home-grey-450)]">
         <div className="mx-auto max-w-3xl text-center">
+          <p className="home-label mb-4">
+            <DecodeLabel text="03 / Newsletter" />
+          </p>
           <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
-            Get our stories in your inbox
+            Get our stories in <em>your inbox</em>
           </h2>
           <p className="mt-3 text-[var(--home-ink-soft)]">
             We write about our courses, students, and volunteers. Subscribe on

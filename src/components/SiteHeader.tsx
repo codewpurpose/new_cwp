@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useIsPresent } from "motion/react";
 import { UserButton, useUser } from "@clerk/nextjs";
+import Link from "next/link";
 import { ChevronDown } from "lucide-react";
 import { CwpLogo } from "@/components/icons";
 import { isClerkConfigured } from "@/lib/clerk";
@@ -17,9 +18,9 @@ const MORE_NAV_LINKS = NAV_LINKS.filter(({ label }) =>
 
 function LogInButton({ onNavigate }: { onNavigate?: () => void }) {
   return (
-    <a href={LOGIN_HREF} onClick={onNavigate} className="home-btn home-btn-fill whitespace-nowrap">
+    <Link href={LOGIN_HREF} onClick={onNavigate} className="home-btn home-btn-fill whitespace-nowrap">
       Sign in
-    </a>
+    </Link>
   );
 }
 
@@ -41,10 +42,10 @@ function ClerkAuthAction({ onNavigate }: { onNavigate?: () => void }) {
   return <UserButton />;
 }
 
+/* Warm paper with a moss hairline, like the CWP Events header. */
 const GLASS_STYLE = {
-  background:
-    "linear-gradient(rgba(206,206,206,0.3),rgba(206,206,206,0.3)), rgba(255,255,255,0.85)",
-  border: "0.5px solid rgba(206,206,206,0.22)",
+  background: "rgba(255, 251, 245, 0.88)",
+  border: "1px solid rgba(30, 60, 44, 0.12)",
 };
 
 function MobileMenu({ onClose }: { onClose: () => void }) {
@@ -64,14 +65,13 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
       style={GLASS_STYLE}
     >
       {NAV_LINKS.map((link) => (
-        <a
-          key={link.href}
-          href={link.href}
+        <Link
+          key={link.href} href={link.href}
           onClick={onClose}
           className={`rounded-lg px-3 py-3.5 text-[1rem] ${link.label === "Courses" ? "learn-nav-item" : ""}`}
         >
           {link.label}
-        </a>
+        </Link>
       ))}
       <div className="mt-2 flex justify-center">
         <AuthAction onNavigate={onClose} />
@@ -82,15 +82,14 @@ function MobileMenu({ onClose }: { onClose: () => void }) {
 
 function LogoLink() {
   return (
-    <a
-      href={HOME_HREF}
+    <Link href={HOME_HREF}
       /* home-hit-expand: the wordmark's box is 23px tall, a hair under the 24px
          minimum. Expanded rather than padded so the header height is unchanged. */
       className="home-hit-expand flex items-center"
       aria-label="CodeWithPurpose home"
     >
       <CwpLogo className="cwp-logo-header" />
-    </a>
+    </Link>
   );
 }
 
@@ -105,7 +104,7 @@ export function SiteHeader() {
       >
         Skip to main content
       </a>
-      <header className="sticky top-0 z-10">
+      <header className="sticky top-0 z-40">
       {/* Flex below desktop; the three-column grid keeps the primary navigation
           centered without letting it collide with the wordmark or actions. */}
       <div className="mx-auto flex w-full max-w-[85rem] items-center justify-between gap-3 px-4 py-4 sm:px-5 md:px-10 min-[1200px]:grid min-[1200px]:grid-cols-[1fr_auto_1fr] min-[1200px]:gap-4 min-[1200px]:py-8">
@@ -114,13 +113,13 @@ export function SiteHeader() {
         </div>
         <nav
           aria-label="Primary"
-          className="home-nav-pill hidden items-center gap-1 justify-self-center rounded-lg text-[1rem] min-[1200px]:flex"
+          className="home-nav-pill hidden items-center gap-1 justify-self-center rounded-full px-1.5 py-1 text-[0.95rem] font-medium min-[1200px]:flex"
           style={GLASS_STYLE}
         >
           {PRIMARY_NAV_LINKS.map((link) => (
-            <a key={link.href} href={link.href} className={`px-3 py-2 ${link.label === "Courses" ? "learn-nav-item" : ""}`}>
+            <Link key={link.href} href={link.href} className={`px-3 py-2 ${link.label === "Courses" ? "learn-nav-item" : ""}`}>
               {link.label}
-            </a>
+            </Link>
           ))}
           <details className="group relative">
             <summary className="home-hit-expand cursor-pointer list-none rounded-md px-3 py-2 [&::-webkit-details-marker]:hidden">
@@ -132,9 +131,9 @@ export function SiteHeader() {
               style={GLASS_STYLE}
             >
               {MORE_NAV_LINKS.map((link) => (
-                <a key={link.href} href={link.href} className="rounded-md px-3 py-2.5 hover:bg-black/5 focus-visible:bg-black/5">
+                <Link key={link.href} href={link.href} className="rounded-md px-3 py-2.5 hover:bg-black/5 focus-visible:bg-black/5">
                   {link.label}
-                </a>
+                </Link>
               ))}
             </div>
           </details>
@@ -143,12 +142,11 @@ export function SiteHeader() {
           <div className="hidden min-[1200px]:block">
             <AuthAction />
           </div>
-          <a
-            href={DONATE_HREF}
+          <Link href={DONATE_HREF}
             className="home-btn home-btn-compact home-btn-glass whitespace-nowrap"
           >
             Donate
-          </a>
+          </Link>
           <div className="min-[1200px]:hidden">
             <button
               type="button"

@@ -1,13 +1,13 @@
 import "./cartoon-home.css";
-import { Fredoka } from "next/font/google";
-import { ProofPointStrip } from "@/components/ProofPointStrip";
 import { SiteHeader } from "@/components/SiteHeader";
-import { HeroSection } from "@/components/HeroSection";
-import { ProductSection } from "@/components/ProductSection";
-import { GlobalReachSection } from "@/components/GlobalReachSection";
+import { HomeHero } from "@/components/home/HomeHero";
+import { HomeStatement } from "@/components/home/HomeStatement";
+import { HomeTracks } from "@/components/home/HomeTracks";
+import { HomeCourses } from "@/components/home/HomeCourses";
+import { HomeAround } from "@/components/home/HomeAround";
+import { HomeBinary } from "@/components/home/HomeBinary";
 import { SecuritySection } from "@/components/SecuritySection";
-import { HowItWorksSection } from "@/components/HowItWorksSection";
-import { MediaSection } from "@/components/media/MediaSection";
+import { DiscordCtaSection } from "@/components/DiscordCtaSection";
 import { FaqSection } from "@/components/FaqSection";
 import { FinalCtaSection } from "@/components/FinalCtaSection";
 import { SiteFooter } from "@/components/SiteFooter";
@@ -15,27 +15,22 @@ import { getChapters } from "@/lib/learn-nav";
 import { TRACK_ROUTES } from "@/lib/learn-routes";
 import type { LearnTrackId } from "@/lib/learn-types";
 
-const playfulHeadings = Fredoka({
-  variable: "--font-playful-heading",
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  display: "swap",
-});
 const LESSON_COUNT = (Object.keys(TRACK_ROUTES) as LearnTrackId[]).reduce((total, track) => total + getChapters(track).length, 0);
 
 export default function Home() {
   return (
-    <div className={`cartoon-home ${playfulHeadings.variable}`}>
-      <ProofPointStrip lessonCount={LESSON_COUNT} />
+    <div className="cartoon-home">
       <SiteHeader />
       <main id="main-content" className="home-flow">
-        <HeroSection />
-        <ProductSection />
-        <HowItWorksSection />
-        <GlobalReachSection />
+        <HomeHero lessonCount={LESSON_COUNT} />
+        <HomeStatement />
+        <HomeBinary />
+        <HomeCourses />
+        <HomeAround />
+        <HomeTracks />
         <SecuritySection />
-        <MediaSection />
-        <FaqSection />
+        <FaqSection label="03 / Questions" />
+        <DiscordCtaSection />
         <FinalCtaSection />
       </main>
       <SiteFooter />
