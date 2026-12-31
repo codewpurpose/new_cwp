@@ -27,7 +27,6 @@ export const images = {
     sanjay: "/team-sanjay.jpg",
     vetri: "/team-vetri.png",
     nehha: "/Nehha-team.jpeg",
-    manit: "/manit.jpg",
     rachit: "/team-rachit.png",
     vibhav: "/team-vibhav.jpg",
   },
