@@ -1,3 +1,4 @@
+import { DecodeLabel } from "@/components/Fx";
 import {
   COURSES_HREF,
   PYTHON_COURSE_HREF,
@@ -22,8 +23,11 @@ export function ProductSection() {
                 the same size, separated only by colour — which read as one grey
                 paragraph and put a non-heading inside a heading. */}
             <div className="px-5 pt-7 sm:px-6 sm:pt-8 md:px-10 md:pt-12">
-              <h2 className="home-serif text-[1.75rem] leading-[1.08] md:text-[2.375rem]">
-                Two courses to start with
+              <p className="home-label">
+              <DecodeLabel text="01 / Courses" />
+            </p>
+              <h2 className="home-serif mt-4 text-[2rem] leading-[1.04] md:text-[3rem]">
+                Two courses to <em>start with</em>
               </h2>
               <p className="mt-4 max-w-2xl text-[15px] leading-[1.6] text-[var(--home-ink-soft)] md:text-base">
                 Both courses are free.

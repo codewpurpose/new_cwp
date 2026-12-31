@@ -3,10 +3,17 @@ import { Archivo, Fraunces, Spline_Sans_Mono } from "next/font/google";
 import { DeferredMascot } from "@/components/DeferredMascot";
 import { HackathonPopup } from "@/components/HackathonPopup";
 import { MotionProvider } from "@/components/MotionProvider";
+import { IntroGate } from "@/components/intro/IntroGate";
+import { INTRO_BOOT_SCRIPT } from "@/components/intro/timing";
+import { ScrollProgress } from "@/components/ScrollProgress";
+import { PageCurtain } from "@/components/PageCurtain";
+import { CursorEffects } from "@/components/CursorEffects";
 import { AppAuthProvider } from "@/components/auth/AppAuthProvider";
 import { isClerkConfigured } from "@/lib/clerk";
 import { SITE_URL } from "@/lib/links";
 import "./globals.css";
+import "./events-look.css";
+import "./intro.css";
 
 const SITE_NAME = "CodeWithPurpose";
 const SITE_TITLE = "CodeWithPurpose — Free Coding Education for Students Worldwide";
@@ -112,17 +119,27 @@ export default function RootLayout({
    */
   const body = (
     <>
-      <MotionProvider>{children}</MotionProvider>
+      <MotionProvider>
+        <ScrollProgress />
+        <PageCurtain />
+        <IntroGate />
+        <CursorEffects>{children}</CursorEffects>
+      </MotionProvider>
       <DeferredMascot />
       <HackathonPopup />
     </>
   );
 
   return (
-    <html lang="en" className="h-full">
+    // suppressHydrationWarning: the boot script below may set data-intro on <html> before React hydrates.
+    <html lang="en" className="h-full" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: INTRO_BOOT_SCRIPT }} />
+      </head>
       <body
         className={`home-root ${homeSans.variable} ${homeSerif.variable} ${homeMono.variable} min-h-full`}
       >
+        <div aria-hidden="true" className="intro-cover" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}

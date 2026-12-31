@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { DecodeLabel } from "@/components/Fx";
 import Link from "next/link";
 import { PageHero, PageSection, PhotoGrid } from "@/components/PageHero";
 import { PageShell } from "@/components/PageShell";
@@ -45,6 +46,8 @@ export default function ImpactPage() {
   return (
     <PageShell>
       <PageHero
+        accent="150+ countries"
+        label="Stories"
         title="Students in 150+ countries"
         description="Students use CodeWithPurpose from San Francisco, Lagos, Bangalore, São Paulo, and many other places. The courses are free."
         image={images.heroStudent}
@@ -82,8 +85,11 @@ export default function ImpactPage() {
       </PageSection>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
+        <p className="home-label mb-4">
+          <DecodeLabel text="01 / In person" />
+        </p>
         <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
-          In classrooms and workshops
+          In classrooms and <em>workshops</em>
         </h2>
         <p className="mt-3 max-w-2xl text-[var(--home-ink-soft)]">
           Students learn with volunteers at classrooms, workshops, and community
@@ -126,7 +132,7 @@ export default function ImpactPage() {
               Congressional Recognition · 2026
             </p>
             <h2 className="home-serif mt-4 text-[1.75rem] md:text-[2.25rem]">
-              Recognised by Congress
+              Recognised by <em>Congress</em>
             </h2>
             <p className="mt-4 text-[var(--home-ink-soft)]">
               Representative Mark DeSaulnier of the U.S. House of Representatives
@@ -148,8 +154,11 @@ export default function ImpactPage() {
       </PageSection>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
+        <p className="home-label mb-4">
+          <DecodeLabel text="02 / Stories" />
+        </p>
         <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
-          Stories from students and volunteers
+          Stories from <em>students and volunteers</em>
         </h2>
         <p className="mt-3 max-w-2xl text-[var(--home-ink-soft)]">
           Updates about our courses, students, and volunteers.
@@ -188,8 +197,11 @@ export default function ImpactPage() {
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)] bg-[var(--home-grey-450)]">
         <div className="mx-auto max-w-3xl text-center">
+          <p className="home-label mb-4">
+            <DecodeLabel text="03 / Newsletter" />
+          </p>
           <h2 className="home-serif text-[1.75rem] md:text-[2.25rem]">
-            Get our stories in your inbox
+            Get our stories in <em>your inbox</em>
           </h2>
           <p className="mt-3 text-[var(--home-ink-soft)]">
             We write about our courses, students, and volunteers. Subscribe on

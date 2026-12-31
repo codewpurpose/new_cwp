@@ -12,13 +12,13 @@
   background: var(--home-page);
   color: var(--home-ink);
 }
-.cartoon-home h1,
-.cartoon-home h2,
-.cartoon-home .home-display,
+/* Headings use Fraunces, the same display face as the CWP Events site.
+ * .home-title headings keep their own weight and tracking. */
+.cartoon-home h2:not(.home-title),
 .cartoon-home .home-serif {
-  font-family: var(--font-playful-heading), var(--font-home-serif), sans-serif;
-  font-weight: 400;
-  letter-spacing: -.02em;
+  font-family: var(--font-home-serif), Georgia, serif;
+  font-weight: 420;
+  letter-spacing: -.022em;
 }
 .cartoon-home header { background: var(--home-page); }
 .cartoon-home .home-btn { border-radius: 999px; box-shadow: none; }
@@ -209,6 +209,7 @@
   .cartoon-home .hero-message-copy > p { text-align: center; }
   .cartoon-home .hero-message-copy > p { margin-inline: auto; }
   .cartoon-home .hero-message-actions { justify-content: center; }
+  .cartoon-home .hero-message-copy .home-label { justify-content: center; }
   .cartoon-home .koda-greeting {
     display: flex;
     flex-direction: column;
