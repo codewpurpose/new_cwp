@@ -199,15 +199,6 @@ const teamMembers: TeamMember[] = [
     bio: "Hi! I'm Nehha. At Code With Purpose, I support classes and contribute to marketing. I'm passionate about bioinformatics and data analysis, especially using data to solve real-world problems. I also lead music therapy sessions for infants and toddlers with Down syndrome. In my free time, I love playing badminton, playing the violin, and hanging out with friends and family.",
   },
   {
-    name: "Manit Mishra",
-    role: "India Chapter Lead",
-    country: INDIA,
-    photo: images.team.manit,
-    linkedin: "https://www.linkedin.com/in/manit-mishra-39363a309/",
-    instagram: "https://www.instagram.com/manit.polyy/",
-    bio: "Hi! I'm Manit Mishra, Director of Code With Purpose India. I focus on leading our initiatives across India, building technical programs, and creating opportunities for students to learn by building real things. I'm passionate about systems, software, and the idea that students shouldn't have to wait for permission to start creating. My goal is to help grow Code With Purpose into a community where curiosity turns into real work, collaboration, and impact.",
-  },
-  {
     name: "Rachit Panchal",
     role: "Sponsorship Lead",
     country: UNITED_STATES,
