@@ -126,7 +126,7 @@ export default function ImpactPage() {
               Congressional Recognition · 2026
             </p>
             <h2 className="home-serif mt-4 text-[1.75rem] md:text-[2.25rem]">
-              Recognised by Congress
+            Recognised by Representative Mark DeSaulnier
             </h2>
             <p className="mt-4 text-[var(--home-ink-soft)]">
               Representative Mark DeSaulnier of the U.S. House of Representatives
