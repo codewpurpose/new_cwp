@@ -2,106 +2,178 @@
 
 import { usePathname } from "next/navigation";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
-import { HACKATHON_HREF } from "@/lib/links";
+import { HackathonKeys } from "@/components/home/hackathon/HackathonKeys";
+import { KodaClip } from "@/components/koda/KodaClip";
+import { SocialPills } from "@/components/SocialLinks";
+import { INTRO_ATTR } from "@/components/intro/timing";
+import { EVENTS_HREF, HACKATHON_HREF } from "@/lib/links";
 
-/** Bump the suffix to show the pop-up again to people who closed it (e.g. once the date is announced). */
-const DISMISS_KEY = "cwp-hackathon-popup-v1";
-const SHOW_AFTER_MS = 2500;
+/** Once per visit (browser tab session). Bump the suffix to show it again to everyone, e.g. when the date is set. */
+const SEEN_KEY = "cwp-hackathon-modal-v2";
+/** A beat after the page (or the home intro film) has settled. */
+const SHOW_AFTER_MS = 1200;
+const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-/** Pages where the pop-up would get in the way: the hackathon page itself and the lesson reader. */
+/** Pages where it would get in the way: the hackathon page itself and the lesson reader. */
 function isQuietPath(pathname: string): boolean {
   return pathname.startsWith("/hackathon") || /^\/learn\/[^/]+\/[^/]+/.test(pathname);
 }
 
-function wasDismissed(): boolean {
+function wasSeen(): boolean {
   try {
-    return window.localStorage.getItem(DISMISS_KEY) === "1";
+    return window.sessionStorage.getItem(SEEN_KEY) === "1";
   } catch {
     return false;
   }
 }
 
-function rememberDismissed(): void {
+function rememberSeen(): void {
   try {
-    window.localStorage.setItem(DISMISS_KEY, "1");
+    window.sessionStorage.setItem(SEEN_KEY, "1");
   } catch {
-    // Storage blocked (private mode): it just shows again next visit.
+    // Storage blocked: it may show once more on the next page.
   }
 }
 
+/** Resolves once the first-visit intro film (if any) has finished, so the pop-up never covers it. */
+function whenIntroDone(callback: () => void): () => void {
+  const root = document.documentElement;
+  if (!root.hasAttribute(INTRO_ATTR)) {
+    callback();
+    return () => undefined;
+  }
+  const observer = new MutationObserver(() => {
+    if (root.hasAttribute(INTRO_ATTR)) return;
+    observer.disconnect();
+    callback();
+  });
+  observer.observe(root, { attributes: true, attributeFilter: [INTRO_ATTR] });
+  return () => observer.disconnect();
+}
+
 /**
- * A small corner card announcing the first hackathon. No date anywhere: it's not picked yet.
- * Shows once per browser until closed, and never on /hackathon or inside a lesson.
+ * The hackathon announcement: a pop-up when someone opens the site, once per
+ * visit. Koda waves from one side, the Three.js keycaps spell out the facts on
+ * the other. No date anywhere: it hasn't been picked.
  */
 export function HackathonPopup() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const isQuiet = isQuietPath(pathname);
-  const isVisible = isOpen && !isQuiet;
 
   useEffect(() => {
-    if (isQuiet || wasDismissed()) return undefined;
-    const timer = window.setTimeout(() => setIsOpen(true), SHOW_AFTER_MS);
+    if (isQuiet || wasSeen()) return undefined;
+    let timer = 0;
+    const stopWaiting = whenIntroDone(() => {
+      timer = window.setTimeout(() => {
+        rememberSeen();
+        setIsOpen(true);
+      }, SHOW_AFTER_MS);
+    });
     return () => {
+      stopWaiting();
       window.clearTimeout(timer);
-      // Leaving for a quiet page closes it, so it waits the full delay again when you come back.
-      setIsOpen(false);
     };
   }, [isQuiet]);
 
+  return <AnimatePresence>{isOpen && !isQuiet && <HackathonDialog onClose={() => setIsOpen(false)} />}</AnimatePresence>;
+}
+
+function HackathonDialog({ onClose }: { readonly onClose: () => void }) {
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
   useEffect(() => {
-    // Only listen while it's on screen: Escape on a quiet page must not dismiss it unseen.
-    if (!isVisible) return undefined;
+    const returnTo = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const root = document.documentElement;
+    root.classList.add("home-modal-open");
+    closeRef.current?.focus({ preventScroll: true });
+
     const onKey = (event: KeyboardEvent) => {
-      if (event.key !== "Escape" || event.defaultPrevented) return;
-      // Other dialogs and editors use Escape for their own controls.
-      if (event.target instanceof Element && event.target.closest('[role="dialog"], dialog, textarea, input, select, [contenteditable="true"]')) return;
-      setIsOpen(false);
-      rememberDismissed();
+      if (event.key === "Escape") {
+        event.preventDefault();
+        onClose();
+        return;
+      }
+      if (event.key !== "Tab" || !dialogRef.current) return;
+      // Keep Tab inside the dialog while it is open.
+      const items = [...dialogRef.current.querySelectorAll<HTMLElement>(FOCUSABLE)];
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last?.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first?.focus();
+      }
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [isVisible]);
-
-  function close() {
-    setIsOpen(false);
-    rememberDismissed();
-  }
-
-  if (!isVisible) return null;
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      root.classList.remove("home-modal-open");
+      returnTo?.focus({ preventScroll: true });
+    };
+  }, [onClose]);
 
   return (
-    <aside
-      aria-labelledby="hackathon-popup-title"
-      className="home-card fixed bottom-4 left-4 right-4 z-50 rounded-xl p-5 shadow-lg sm:right-auto sm:max-w-sm"
+    <motion.div
+      className="fixed inset-0 z-[100] grid place-items-center p-3 sm:p-6"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 0.25 }}
     >
-      <button
-        type="button"
-        onClick={close}
-        aria-label="Close hackathon announcement"
-        className="absolute right-2 top-2 rounded-md p-2 text-[var(--home-ink-soft)] hover:bg-black/5 focus-visible:bg-black/5"
+      <button type="button" aria-label="Close hackathon announcement" tabIndex={-1} onClick={onClose} className="hack-modal-backdrop" />
+      <motion.div
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="hack-modal-title"
+        aria-describedby="hack-modal-text"
+        className="hack-modal"
+        initial={{ opacity: 0, y: 40, scale: 0.94 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: 24, scale: 0.97 }}
+        transition={{ type: "spring", stiffness: 260, damping: 24 }}
       >
-        <X aria-hidden="true" className="size-4" />
-      </button>
-      <p className="font-[family-name:var(--font-home-mono)] text-xs uppercase tracking-wide text-[var(--home-ink-soft)]">
-        Date coming soon
-      </p>
-      <h2 id="hackathon-popup-title" className="mt-1 pr-6 text-lg">
-        We&apos;re hosting our first hackathon!
-      </h2>
-      <p className="mt-2 text-[15px] leading-[1.5] text-[var(--home-ink-soft)]">
-        Free, online on Discord, 3 days. Ages 13+, solo or teams of up to 3. Beginners welcome.
-      </p>
-      <div className="mt-4 flex flex-wrap gap-2">
-        <Link href={HACKATHON_HREF} onClick={close} className="home-btn home-btn-fill">
-          Learn more
-        </Link>
-        <button type="button" onClick={close} className="home-btn home-btn-outline">
-          Not now
+        <button ref={closeRef} type="button" onClick={onClose} aria-label="Close hackathon announcement" className="hack-modal-close">
+          <X aria-hidden="true" className="size-5" />
         </button>
-      </div>
-    </aside>
+
+        <div className="hack-modal-koda">
+          <KodaClip name="wave" isEager className="hack-modal-koda-clip" />
+          <p className="hack-modal-bubble">
+            Psst! It&apos;s me, Koda. We&apos;re hosting our <b>first hackathon</b>!
+          </p>
+        </div>
+
+        <div className="home-dark hack-modal-body">
+          <p className="home-label">coming soon · date to be announced</p>
+          <h2 id="hack-modal-title" className="home-title mt-3 text-[clamp(2rem,6vw,3.4rem)] leading-[0.92]">
+            Our first <em>hackathon</em>
+          </h2>
+          <HackathonKeys className="is-compact mt-4" />
+          <p id="hack-modal-text" className="mt-4 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">
+            Free, 3 days, online on our Discord. Ages 13+, solo or in a team of up to 3, any language. Beginners welcome.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-2">
+            <a href={EVENTS_HREF} target="_blank" rel="noreferrer" onClick={onClose} className="home-btn home-btn-fill">
+              Visit the events site <span aria-hidden="true">↗</span>
+            </a>
+            <Link href={HACKATHON_HREF} onClick={onClose} className="home-btn home-btn-outline">
+              Hackathon details
+            </Link>
+          </div>
+          <p className="mt-6 font-[family-name:var(--font-home-mono)] text-xs uppercase tracking-wide text-[var(--home-ink-quiet)]">
+            Follow us to hear the date first
+          </p>
+          <SocialPills className="mt-2" />
+        </div>
+      </motion.div>
+    </motion.div>
   );
 }

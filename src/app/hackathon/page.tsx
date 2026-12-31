@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { PageHero, PageSection } from "@/components/PageHero";
+import { DecodeLabel } from "@/components/Fx";
+import { PageSection } from "@/components/PageHero";
+import { TicketHero } from "@/components/heroes/BoldHeroes";
 import { PageShell } from "@/components/PageShell";
-import { Reveal } from "@/components/Reveal";
+import { KodaPeek } from "@/components/koda/KodaPeek";
 import Magnet from "@/components/reactbits/Magnet";
 import { images } from "@/lib/images";
-import { CONTACT_EMAIL_HREF, DISCORD_HREF, INSTAGRAM_HREF } from "@/lib/links";
+import { CONTACT_EMAIL_HREF, DISCORD_HREF, EVENTS_HREF, INSTAGRAM_HREF } from "@/lib/links";
 
 /*
  * Facts only. The date is not picked yet, so nothing on this page names one.
@@ -68,7 +70,10 @@ const faq = [
 export default function HackathonPage() {
   return (
     <PageShell>
-      <PageHero
+      <TicketHero
+        render="platforms"
+        accent="first hackathon"
+        label="Hackathon"
         title="We're hosting our first hackathon"
         description={DESCRIPTION}
         image={images.codingLaptop}
@@ -79,41 +84,58 @@ export default function HackathonPage() {
             Join our Discord
           </a>
         </Magnet>
+        <a href={EVENTS_HREF} target="_blank" rel="noreferrer" className="home-btn home-btn-outline">
+          Visit the events site <span aria-hidden="true">↗</span>
+        </a>
         <a href="#faq" className="home-btn home-btn-outline">
           Date coming soon
         </a>
-      </PageHero>
+      </TicketHero>
 
       <PageSection>
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {facts.map((fact, index) => (
-            <Reveal key={fact.title} delay={index * 0.05} className="h-full">
-              <div className="home-card home-lift h-full rounded-xl p-6 md:p-8">
-                <h2 className="text-xl">{fact.title}</h2>
-                <p className="mt-3 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{fact.body}</p>
-              </div>
-            </Reveal>
-          ))}
+        <div className="relative mt-12">
+          <KodaPeek clip="climb" drift={50} className="right-4 md:right-16 lg:[--koda-w:10rem] lg:[--koda-tuck:3.75rem]" />
+          <div className="home-dark relative z-[1] rounded-xl px-5 py-10 sm:px-8 md:px-14 md:py-14">
+            <p className="home-label">
+              <DecodeLabel text="At a glance" />
+            </p>
+            <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-3">
+              {facts.map((fact) => (
+                <li key={fact.title} className="home-rule py-6">
+                  <h2 className="home-serif text-[clamp(1.6rem,2.6vw,2.2rem)] leading-[1.05]">{fact.title}</h2>
+                  <p className="mt-2 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{fact.body}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </PageSection>
 
       <PageSection className="border-t-[0.5px] border-[var(--home-hairline)]">
-        <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">How it works</h2>
-        <ol className="mt-8 grid gap-4 md:grid-cols-3">
+        <p className="home-label mb-4">
+          <DecodeLabel text="01 / How it works" />
+        </p>
+        <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">How it <em>works</em></h2>
+        <ol className="mt-8 grid gap-x-8 gap-y-6 md:grid-cols-3">
           {steps.map((step, index) => (
-            <li key={step.title} className="home-card rounded-xl p-6">
-              <span className="font-[family-name:var(--font-home-mono)] text-sm text-[var(--home-ink-soft)]">
+            <li key={step.title} className="home-rule flex gap-4 pt-5">
+              <span aria-hidden="true" className="home-title text-[2.75rem] leading-none text-[var(--home-forest)]">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-2 text-lg">{step.title}</h3>
-              <p className="mt-2 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{step.body}</p>
+              <div>
+                <h3 className="home-serif text-[1.35rem] leading-[1.15]">{step.title}</h3>
+                <p className="mt-1.5 text-[15px] leading-[1.55] text-[var(--home-ink-soft)]">{step.body}</p>
+              </div>
             </li>
           ))}
         </ol>
       </PageSection>
 
       <PageSection id="faq" className="scroll-mt-28 border-t-[0.5px] border-[var(--home-hairline)]">
-        <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]">Questions</h2>
+        <p className="home-label mb-4">
+          <DecodeLabel text="02 / Questions" />
+        </p>
+        <h2 className="home-display text-[1.75rem] leading-[1.1] md:text-[2.25rem]"><em>Questions</em></h2>
         <div className="mt-8 grid gap-4 md:grid-cols-2">
           {faq.map((item) => (
             <div key={item.question} className="home-card rounded-xl p-6">
@@ -124,7 +146,10 @@ export default function HackathonPage() {
         </div>
         <div className="home-card mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl p-6 md:p-8">
           <div className="max-w-2xl">
-            <h2 className="text-xl">Want to help or sponsor?</h2>
+            <p className="home-label mb-4">
+              <DecodeLabel text="Get involved" />
+            </p>
+            <h2 className="home-serif text-[1.6rem] leading-[1.1] md:text-[2rem]">Want to <em>help or sponsor?</em></h2>
             <p className="mt-2 text-[var(--home-ink-soft)]">
               Email the team, or follow us on Instagram for updates.
             </p>
